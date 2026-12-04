@@ -23,6 +23,7 @@ spl_autoload_register(static function (string $class): void {
 	}
 });
 
+use Csomagpiac\PrestaShop\Api\ApiException;
 use Csomagpiac\PrestaShop\Carriers\Packeta;
 use Csomagpiac\PrestaShop\Carriers\PsCarriers;
 use Csomagpiac\PrestaShop\Checkout\CheckoutState;
@@ -96,6 +97,12 @@ check('packeta size required for partner 3060', true, Packeta::requiresSize('306
 check('packeta size not required for own point', false, Packeta::requiresSize('12345'));
 check('packeta COD rounding', 1405, Packeta::roundCod(1404));
 check('packeta COD rounding of zero', 0, Packeta::roundCod(0));
+
+// API hibaüzenet: a fő üzenetben már szereplő mezőhiba nem ismétlődik
+$x = "A Packeta feladási adataid még nincsenek beállítva.";
+check('api error not duplicated', "Packeta: $x", (new ApiException("Packeta: $x", 422, ['packeta' => [$x]]))->fullMessage());
+check('api error field messages kept', 'Hibás adatok (phone: Érvénytelen; zip: Hiányzik)', (new ApiException('Hibás adatok', 422, ['phone' => ['Érvénytelen'], 'zip' => 'Hiányzik']))->fullMessage());
+check('api error without field errors', 'Hiba', (new ApiException('Hiba', 500))->fullMessage());
 
 echo $failed ? "\n$failed of $count checks failed\n" : "$count checks passed\n";
 exit($failed ? 1 : 0);
