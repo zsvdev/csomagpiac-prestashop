@@ -5,7 +5,7 @@
  * Csomagpiac szállítási módok (házhoz szállítás, csomagpontok és automaták térképes választóval, Packeta,
  * Pannon XP nagycsomag), címkekészítés és tömeges nyomtatás, követés és státusz szinkron.
  *
- * @author    Csomagpiac
+ * @author    ZSVDEV
  * @copyright 2026 ZSVDEV
  * @license   MIT (lásd a LICENSE fájlt)
  */
@@ -62,7 +62,7 @@ class Csomagpiac extends CarrierModule {
 		$this->name = 'csomagpiac';
 		$this->tab = 'shipping_logistics';
 		$this->version = '1.0.0';
-		$this->author = 'Csomagpiac';
+		$this->author = 'ZSVDEV';
 		$this->need_instance = 0;
 		$this->bootstrap = true;
 		$this->ps_versions_compliancy = ['min' => '8.0.0', 'max' => _PS_VERSION_];
