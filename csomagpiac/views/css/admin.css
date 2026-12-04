@@ -1,0 +1,45 @@
+/* Csomagpiac – admin oldalak */
+.csp-admin .csp-muted { color: #6c868e; font-size: 0.92em; }
+.csp-admin .csp-hidden { display: none !important; }
+.csp-admin .csp-nowrap { white-space: nowrap; }
+.csp-admin .csp-mono { font-family: monospace; }
+.csp-admin .csp-error { display: none; color: #c05c67; margin: 4px 0 0; }
+.csp-admin .csp-tab-content { padding-top: 15px; }
+.csp-admin fieldset { margin-bottom: 20px; }
+.csp-admin legend { font-size: 15px; font-weight: 600; padding-bottom: 6px; margin-bottom: 15px; }
+.csp-admin .csp-switch { font-weight: normal; display: inline-flex; gap: 8px; align-items: flex-start; padding-top: 7px; cursor: pointer; }
+.csp-admin .csp-switch input { margin-top: 2px; }
+.csp-admin .csp-method__head { cursor: pointer; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; text-transform: none; }
+.csp-admin .csp-method__head:hover { background: #f8f8f8; }
+.csp-admin .panel-group .panel + .panel { margin-top: 6px; }
+.csp-admin .csp-rules { width: auto; margin-bottom: 6px; }
+.csp-admin .csp-rules input { width: 140px; }
+.csp-admin .csp-table-auto { width: auto; min-width: 360px; }
+.csp-admin .csp-scroll-box { max-height: 180px; overflow: auto; border: 1px solid #ddd; border-radius: 3px; padding: 4px 10px; }
+.csp-admin .csp-scroll-box .checkbox { margin: 2px 0; }
+.csp-admin .csp-inline-checks .checkbox-inline { margin: 0 12px 6px 0; padding-top: 0; }
+.csp-admin .csp-size { max-width: 520px; }
+.csp-admin .csp-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.csp-admin .csp-log-wrap { max-height: 480px; overflow: auto; }
+.csp-admin .csp-log pre { margin: 4px 0 0; font-size: 11px; white-space: pre-wrap; }
+.csp-admin .csp-busy { opacity: 0.6; cursor: progress; }
+.csp-admin .panel-heading-action { float: right; }
+.csp-admin .csp-filter .form-group { margin-right: 10px; margin-bottom: 10px; vertical-align: bottom; }
+.csp-admin .csp-bulk-log { max-height: 220px; overflow: auto; margin-bottom: 10px; font-size: 12px; }
+.csp-admin .csp-status { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; color: #fff; background: #6c868e; }
+.csp-admin .csp-status--success { background: #3c9f5a; }
+.csp-admin .csp-status--info { background: #25b9d7; }
+.csp-admin .csp-status--warning { background: #e7a13b; }
+.csp-admin .csp-status--danger { background: #c05c67; }
+.csp-admin .csp-status--primary { background: #2a6fb3; }
+.csp-admin .csp-status--secondary { background: #8a9aa1; }
+.csp-admin .csp-error-text { color: #c05c67; font-size: 12px; }
+
+/* Rendelés panel (Symfony / Bootstrap 4 oldal) */
+.csp-order-panel .csp-actions { display: flex; flex-wrap: wrap; gap: 6px; border-top: 1px solid #e5e5e5; padding-top: 12px; margin-top: 4px; }
+.csp-order-panel .csp-actions .csp-push { margin-left: auto; }
+.csp-order-panel .csp-packages { display: flex; flex-wrap: wrap; gap: 6px; }
+.csp-order-panel .csp-packages input { width: 6rem; }
+.csp-order-panel .csp-kv th { width: 45%; font-weight: 600; }
+.csp-order-panel .csp-notes { font-size: 12px; margin: 8px 0 0; padding-left: 0; list-style: none; }
+.csp-order-panel .csp-history table { font-size: 12px; }

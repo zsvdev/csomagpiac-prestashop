@@ -1,0 +1,17 @@
+# Build kimenet
+/dist/
+
+# Helyi / titkos fájlok
+.env
+*.local.*
+DEV-CREDENTIALS.md
+
+# A PrestaShop által a modul mappájába írt fájlok
+/csomagpiac/config.xml
+/csomagpiac/config_*.xml
+
+# Szerkesztők, rendszer
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
