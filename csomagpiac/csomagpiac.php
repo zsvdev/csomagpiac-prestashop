@@ -6,8 +6,8 @@
  * Pannon XP nagycsomag), címkekészítés és tömeges nyomtatás, követés és státusz szinkron.
  *
  * @author    Csomagpiac
- * @copyright Csomagpiac
- * @license   Proprietary
+ * @copyright 2026 ZSVDEV
+ * @license   MIT (lásd a LICENSE fájlt)
  */
 if (!defined('_PS_VERSION_')) {
 	exit;

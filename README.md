@@ -75,3 +75,9 @@ kell, ha a CCC be van kapcsolva.
 - [FPDF](http://www.fpdf.org/) és [FPDI](https://www.setasign.com/fpdi) – címkék összevonása (licencük a
   `csomagpiac/lib` mappában).
 - [Leaflet](https://leafletjs.com/) és Leaflet.markercluster – térkép a csomagpontválasztóban.
+
+## Licenc
+
+MIT – lásd a [LICENSE](LICENSE) fájlt (a modul mappájában is megvan, így a telepítőcsomagba is bekerül). A mellékelt
+külső könyvtárak a saját licencük alatt állnak (FPDF: saját megengedő licenc, FPDI: MIT, Leaflet: BSD-2-Clause,
+Leaflet.markercluster: MIT).
