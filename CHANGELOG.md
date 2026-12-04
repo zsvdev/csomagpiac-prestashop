@@ -1,5 +1,9 @@
 # Változások
 
+## 1.0.1 – 2026-12-04
+
+- A csomagok saját PrestaShop forrással (sourceId 10) mennek a Csomagpiacba, így a portálon „PrestaShop · <bolt>” jelenik meg „WooCommerce · <bolt>” helyett. Ha a Csomagpiac rendszer még nem ismeri ezt a forrást, a modul automatikusan a korábbi közös webshop forrással küldi a csomagot.
+
 ## 1.0.0 – 2026-12-04
 
 Első kiadás PrestaShop 8 és 9 webáruházakhoz, a Csomagpiac for WooCommerce 2.x funkcióival.

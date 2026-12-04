@@ -61,7 +61,7 @@ class Csomagpiac extends CarrierModule {
 	public function __construct() {
 		$this->name = 'csomagpiac';
 		$this->tab = 'shipping_logistics';
-		$this->version = '1.0.0';
+		$this->version = '1.0.1';
 		$this->author = 'Csomagpiac';
 		$this->need_instance = 0;
 		$this->bootstrap = true;

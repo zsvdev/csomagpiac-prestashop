@@ -24,6 +24,8 @@ spl_autoload_register(static function (string $class): void {
 });
 
 use Csomagpiac\PrestaShop\Api\ApiException;
+use Csomagpiac\PrestaShop\Api\Client;
+use Csomagpiac\PrestaShop\Csomagpiac;
 use Csomagpiac\PrestaShop\Carriers\Packeta;
 use Csomagpiac\PrestaShop\Carriers\PsCarriers;
 use Csomagpiac\PrestaShop\Checkout\CheckoutState;
@@ -103,6 +105,15 @@ $x = "A Packeta feladási adataid még nincsenek beállítva.";
 check('api error not duplicated', "Packeta: $x", (new ApiException("Packeta: $x", 422, ['packeta' => [$x]]))->fullMessage());
 check('api error field messages kept', 'Hibás adatok (phone: Érvénytelen; zip: Hiányzik)', (new ApiException('Hibás adatok', 422, ['phone' => ['Érvénytelen'], 'zip' => 'Hiányzik']))->fullMessage());
 check('api error without field errors', 'Hiba', (new ApiException('Hiba', 500))->fullMessage());
+
+// Forrásazonosító: PrestaShop (10); ha a Csomagpiac még nem ismeri, a közös webshop forrással (3) próbáljuk újra
+check('source id is prestashop', 10, Csomagpiac::SOURCE_ID);
+$unknown = new ApiException('The given data was invalid.', 422, ['sourceId' => ['Forrás azonosító nem létezik']]);
+check('rejected source is retried', true, Client::isRejectedSource($unknown, ['sourceId' => 10]));
+check('rejected source (large shipment field)', true, Client::isRejectedSource(new ApiException('x', 422, ['source_id' => ['x']]), ['sourceId' => 10]));
+check('legacy source is not retried again', false, Client::isRejectedSource($unknown, ['sourceId' => 3]));
+check('other field errors are not retried', false, Client::isRejectedSource(new ApiException('x', 422, ['recipientZip' => ['x']]), ['sourceId' => 10]));
+check('server errors are not retried', false, Client::isRejectedSource(new ApiException('x', 500, ['sourceId' => ['x']]), ['sourceId' => 10]));
 
 echo $failed ? "\n$failed of $count checks failed\n" : "$count checks passed\n";
 exit($failed ? 1 : 0);

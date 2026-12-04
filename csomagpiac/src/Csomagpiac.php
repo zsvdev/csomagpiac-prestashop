@@ -10,15 +10,20 @@
 namespace Csomagpiac\PrestaShop;
 
 class Csomagpiac {
-	public const VERSION = '1.0.0';
+	public const VERSION = '1.0.1';
 
 	public const CODE = 'csomagpiac';
 
 	/**
-	 * A Csomagpiac forrásazonosítója (parcel_sources): a webshop bővítményeké (WooCommerce, OpenCart, PrestaShop).
+	 * A Csomagpiac forrásazonosítója a PrestaShop modulhoz (parcel_sources): a portálon „PrestaShop · <bolt>”.
 	 * A sourceKey („<bolt>_<rendelés>”) alapján a Csomagpiac felülete a boltot is kiírja.
 	 */
-	public const SOURCE_ID = 3;
+	public const SOURCE_ID = 10;
+
+	/**
+	 * A webshop-bővítmények közös forrása (WooCommerce), ha a Csomagpiac még nem ismeri a PrestaShop forrást.
+	 */
+	public const LEGACY_SOURCE_ID = 3;
 
 	private static ?self $instance = null;
 
