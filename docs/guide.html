@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>Csomagpiac for PrestaShop 1.0 – Telepítési és felhasználói útmutató</title>
+<style>
+	@page { size: A4; margin: 18mm 17mm 20mm 17mm; }
+	:root { --brand: #e8590c; --ink: #1f2933; --muted: #5f6b7a; --line: #d9dee5; --soft: #f5f7fa; }
+	* { box-sizing: border-box; }
+	html { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 10.2pt; color: var(--ink); line-height: 1.5; }
+	body { margin: 0; }
+	h1, h2, h3 { line-height: 1.25; color: var(--ink); }
+	h1 { font-size: 20pt; margin: 0 0 6mm; padding-bottom: 2.5mm; border-bottom: 2px solid var(--brand); break-after: avoid; }
+	h1 .num { color: var(--brand); margin-right: 3mm; }
+	h2 { font-size: 13pt; margin: 7mm 0 2mm; break-after: avoid; }
+	h3 { font-size: 11pt; margin: 5mm 0 1.5mm; break-after: avoid; }
+	p { margin: 0 0 2.6mm; }
+	ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+	li { margin-bottom: 1mm; }
+	code, .path { font-family: Consolas, "Courier New", monospace; font-size: 9pt; background: var(--soft); border: 1px solid var(--line); border-radius: 3px; padding: 0 1.2mm; }
+	pre { font-family: Consolas, "Courier New", monospace; font-size: 8.8pt; background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 2.5mm 3mm; white-space: pre-wrap; word-break: break-all; break-inside: avoid; }
+	.ui { font-weight: 600; }
+	.chapter { break-before: page; }
+	figure { margin: 3mm 0 5mm; break-inside: avoid; text-align: center; }
+	figure img { max-width: 100%; border: 1px solid var(--line); border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+	figure:not([class]) img { width: 86%; }
+	figure.w100 img { width: 100%; }
+	figure.w80 img { width: 76%; }
+	figure.w70 img { width: 70%; }
+	figure.w60 img { width: 60%; }
+	figure.w50 img { width: 50%; }
+	figure.w40 img { width: 40%; }
+	figure.w20 img { width: 22%; }
+	figcaption { font-size: 8.8pt; color: var(--muted); margin-top: 1.5mm; }
+	table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.2pt; break-inside: auto; }
+	th, td { border: 1px solid var(--line); padding: 1.4mm 2mm; text-align: left; vertical-align: top; }
+	th { background: var(--soft); font-weight: 600; }
+	tr { break-inside: avoid; }
+	td:first-child { white-space: nowrap; }
+	td.wrap { white-space: normal; }
+	.note, .tip, .warn { border-left: 4px solid; border-radius: 3px; padding: 2.2mm 3.5mm; margin: 3mm 0 4mm; break-inside: avoid; }
+	.note { border-color: #3b82f6; background: #eff6ff; }
+	.tip { border-color: #16a34a; background: #f0fdf4; }
+	.warn { border-color: #d97706; background: #fffbeb; }
+	.note b:first-child, .tip b:first-child, .warn b:first-child { margin-right: 1mm; }
+	.steps { counter-reset: step; list-style: none; padding-left: 0; }
+	.steps > li { counter-increment: step; position: relative; padding-left: 9mm; margin-bottom: 2.4mm; }
+	.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 6mm; height: 6mm; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 700; font-size: 8.6pt; display: flex; align-items: center; justify-content: center; }
+
+	/* Címlap */
+	.cover { height: 257mm; display: flex; flex-direction: column; justify-content: space-between; break-after: page; }
+	.cover .band { background: var(--brand); color: #fff; border-radius: 6px; padding: 18mm 14mm 16mm; margin-top: 30mm; }
+	.cover .kicker { font-size: 11pt; letter-spacing: .12em; text-transform: uppercase; opacity: .9; margin-bottom: 4mm; }
+	.cover .title { font-size: 30pt; font-weight: 700; line-height: 1.1; margin: 0 0 5mm; color: #fff; }
+	.cover .subtitle { font-size: 15pt; font-weight: 400; margin: 0; }
+	.cover .meta { color: var(--muted); font-size: 9.5pt; border-top: 1px solid var(--line); padding-top: 4mm; }
+	.cover .meta table { width: auto; font-size: 9.5pt; margin: 0; }
+	.cover .meta td { border: 0; padding: .6mm 6mm .6mm 0; }
+
+	/* Tartalom */
+	.toc { break-after: page; }
+	.toc ol { list-style: none; padding: 0; margin: 0; }
+	.toc > ol > li { margin: 2.2mm 0 0; font-weight: 600; }
+	.toc ol ol { margin: .6mm 0 0 8mm; }
+	.toc ol ol li { font-weight: 400; margin: .4mm 0; }
+	.toc a { color: inherit; text-decoration: none; display: flex; }
+	.toc a .t { flex: 0 1 auto; }
+	.toc a .dots { flex: 1 1 auto; border-bottom: 1px dotted #b8c0cc; margin: 0 2mm 1.2mm; }
+	.toc a .pg { min-width: 7mm; text-align: right; }
+	a { color: #c2410c; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+	<div class="band">
+		<div class="kicker">Csomagpiac szállítási integráció</div>
+		<p class="title">Csomagpiac for PrestaShop 1.0</p>
+		<p class="subtitle">Telepítési és felhasználói útmutató</p>
+	</div>
+	<div class="meta">
+		<table>
+			<tr><td>Modul verzió</td><td>1.0.0</td></tr>
+			<tr><td>Támogatott PrestaShop</td><td>8.0 vagy újabb (tesztelve: 9.2.1, Hummingbird és Classic téma)</td></tr>
+			<tr><td>PHP</td><td>8.0 vagy újabb (tesztelve: 8.3)</td></tr>
+			<tr><td>Kiadás dátuma</td><td>2026. december 4.</td></tr>
+		</table>
+		<p style="margin-top:4mm">A képernyőképek tesztkörnyezetben, a Csomagpiac demó rendszerével és minta adatokkal készültek.</p>
+	</div>
+</section>
+
+<section class="toc">
+	<h1>Tartalom</h1>
+	<ol>
+		<li><a href="#ch1"><span class="t">1. Bevezetés</span><span class="dots"></span><span class="pg"></span></a></li>
+		<li><a href="#ch2"><span class="t">2. Telepítés és frissítés</span><span class="dots"></span><span class="pg"></span></a></li>
+		<li><a href="#ch3"><span class="t">3. Beállítások</span><span class="dots"></span><span class="pg"></span></a>
+			<ol>
+				<li><a href="#ch3-1"><span class="t">3.1 Általános</span><span class="dots"></span><span class="pg"></span></a></li>
+				<li><a href="#ch3-2"><span class="t">3.2 Csomagpontok és térkép</span><span class="dots"></span><span class="pg"></span></a></li>
+				<li><a href="#ch3-3"><span class="t">3.3 Pannon XP és Packeta</span><span class="dots"></span><span class="pg"></span></a></li>
+				<li><a href="#ch3-4"><span class="t">3.4 Követés és státuszok</span><span class="dots"></span><span class="pg"></span></a></li>
+				<li><a href="#ch3-5"><span class="t">3.5 Napló</span><span class="dots"></span><span class="pg"></span></a></li>
+			</ol>
+		</li>
+		<li><a href="#ch4"><span class="t">4. Szállítási módok és árazás</span><span class="dots"></span><span class="pg"></span></a>
+			<ol>
+				<li><a href="#ch4-1"><span class="t">4.1 Egy mód beállításai</span><span class="dots"></span><span class="pg"></span></a></li>
+				<li><a href="#ch4-2"><span class="t">4.2 A PrestaShop szállítók</span><span class="dots"></span><span class="pg"></span></a></li>
+			</ol>
+		</li>
+		<li><a href="#ch5"><span class="t">5. Utánvét díja és fizetési módok</span><span class="dots"></span><span class="pg"></span></a></li>
+		<li><a href="#ch6"><span class="t">6. A vásárló szemszögéből</span><span class="dots"></span><span class="pg"></span></a></li>
+		<li><a href="#ch7"><span class="t">7. Rendelések kezelése</span><span class="dots"></span><span class="pg"></span></a>
+			<ol>
+				<li><a href="#ch7-1"><span class="t">7.1 Feladás előtt</span><span class="dots"></span><span class="pg"></span></a></li>
+				<li><a href="#ch7-2"><span class="t">7.2 Átvételi pont módosítása</span><span class="dots"></span><span class="pg"></span></a></li>
+				<li><a href="#ch7-3"><span class="t">7.3 Feladás után</span><span class="dots"></span><span class="pg"></span></a></li>
+			</ol>
+		</li>
+		<li><a href="#ch8"><span class="t">8. Pannon XP nagycsomag küldemények</span><span class="dots"></span><span class="pg"></span></a></li>
+		<li><a href="#ch9"><span class="t">9. Küldemény lista és tömeges műveletek</span><span class="dots"></span><span class="pg"></span></a></li>
+		<li><a href="#ch10"><span class="t">10. Küldeménystátuszok és ütemezett feladatok</span><span class="dots"></span><span class="pg"></span></a></li>
+		<li><a href="#ch11"><span class="t">11. Címkék, jogosultságok és adatvédelem</span><span class="dots"></span><span class="pg"></span></a></li>
+		<li><a href="#ch12"><span class="t">12. Kikapcsolás és eltávolítás</span><span class="dots"></span><span class="pg"></span></a></li>
+		<li><a href="#ch13"><span class="t">13. Hibaelhárítás és gyakori kérdések</span><span class="dots"></span><span class="pg"></span></a></li>
+	</ol>
+</section>
+
+<!-- 1 -->
+<section class="chapter" id="ch1">
+	<h1><span class="num">1</span>Bevezetés</h1>
+	<p>A <b>Csomagpiac for PrestaShop</b> modul a PrestaShop webáruházat köti össze a Csomagpiac szállítási szolgáltatással. A vásárló a pénztárban választ szállítási módot – csomagpontos módnál térképen választja ki az átvételi pontot –, te pedig az admin felületen egy kattintással elkészíted a címkét, követed a küldeményt, és a rendelés állapota automatikusan követheti a csomag útját.</p>
+	<p>A modul a Csomagpiac for WooCommerce bővítmény funkcióit hozza PrestaShopba:</p>
+	<ul>
+		<li><b>Szállítási módok PrestaShop szállítóként:</b> DPD és MPL házhoz szállítás, DPD csomagpont, Foxpost csomagautomata / csomagpont (Packeta Z-BOX és Z-Pont is), MPL PostaPont, csomagautomata és postán maradó küldemény, Pannon XP nagycsomag, valamint Packeta házhoz és átvevőpontra külföldre.</li>
+		<li><b>Árazás módonként:</b> fix díj, súly- és kosárérték-sávok, ingyenes szállítás értékhatártól, legnagyobb kosársúly, adószabály, bruttó vagy nettó díjak, utánvét díja. A zónák, a logó és a vásárlói csoportok a megszokott PrestaShop szállító szerkesztőben állíthatók.</li>
+		<li><b>Térképes csomagpontválasztó</b> a pénztár szállítási lépésében: keresés irányítószámra, településre vagy címre, saját helyzet, nyitvatartás. A pontokat a bolt naponta letölti, így a térkép gyors, és az API token sosem kerül a böngészőbe.</li>
+		<li><b>Csomagpiac küldemény panel</b> az admin rendelés oldalán: címke vagy csak adatküldés, felvételi cím, utánvét, biztosítás, több csomag, automatából feladás, csomagméret, Pannon XP dobozok, átvételi pont módosítása, követési események, törlés.</li>
+		<li><b>Csomagpiac küldemények lista</b> a Rendelések menüben: szűrés, tömeges címkekészítés és adatküldés, összevont címkenyomtatás (A6 vagy 4 címke egy A4-es lapon), státuszfrissítés.</li>
+		<li><b>Automatikus szinkron</b> cron URL-lel vagy a PrestaShop „Cron feladatok” moduljával: csomagpontok naponta, küldeménystátuszok óránként vagy naponta, rendelésállapot-leképezés, csomagszám a rendelés szállítójánál, követési üzenet a vásárlónak.</li>
+		<li><b>Napló</b> az adminban (letölthető), <b>teszt mód</b> a Csomagpiac demó rendszeréhez, magyar és angol felület.</li>
+	</ul>
+
+	<h2>Követelmények</h2>
+	<table>
+		<tr><th>Összetevő</th><th>Követelmény</th></tr>
+		<tr><td>PrestaShop</td><td class="wrap">8.0 vagy újabb (tesztelve: 9.2.1). Az 1.7-es PrestaShop nem támogatott. A pénztár a Hummingbird és a Classic témával, illetve az ezekre épülő témákkal működik.</td></tr>
+		<tr><td>PHP</td><td class="wrap">8.0 vagy újabb, <code>curl</code>, <code>json</code>, <code>mbstring</code> és <code>zip</code> kiterjesztéssel</td></tr>
+		<tr><td>Csomagpiac</td><td class="wrap">Ügyfélfiók és API token (az ügyfélfelületen hozható létre); éles fiók vagy a demó rendszer</td></tr>
+		<tr><td>Cron</td><td class="wrap">Az automatikus pont- és státuszfrissítéshez óránként hívott cron URL (lásd a 10. fejezetet)</td></tr>
+	</table>
+
+	<div class="note"><b>Megjegyzés:</b> a szállítók és szolgáltatások listája a Csomagpiac fiókodtól függ. Ha egy szállító nincs engedélyezve a fiókodban, a hozzá tartozó szállítási módok a beállításokban jelölve vannak, és a pénztárban nem jelennek meg.</div>
+</section>
+
+<!-- 2 -->
+<section class="chapter" id="ch2">
+	<h1><span class="num">2</span>Telepítés és frissítés</h1>
+	<p>A modul egy szabványos PrestaShop modulcsomag: <code>csomagpiac-1.0.0.zip</code> (benne a <code>csomagpiac</code> mappával). FTP-re vagy fájlok másolására nincs szükség.</p>
+
+	<h2>Telepítés</h2>
+	<ol class="steps">
+		<li>Jelentkezz be a PrestaShop admin felületére, és nyisd meg a <span class="ui">Modulok → Modul kezelő</span> oldalt.</li>
+		<li>Kattints a jobb felső <span class="ui">Modul feltöltése</span> gombra, és húzd be (vagy válaszd ki) a <code>csomagpiac-1.0.0.zip</code> fájlt. A PrestaShop feltölti és telepíti a modult.</li>
+		<li>A sikeres telepítés után kattints a <span class="ui">Konfigurálás</span> gombra. A modul a Modul kezelőben a <span class="ui">Szállítás és logisztika</span> kategóriában is megtalálható.</li>
+	</ol>
+	<figure class="w100"><img src="img/01-module-manager.png" alt=""><figcaption>1. ábra – Modulok → Modul kezelő: a telepített Csomagpiac modul</figcaption></figure>
+	<p>A telepítés létrehozza a modul adatbázis-tábláit, a <span class="ui">Rendelések → Csomagpiac küldemények</span> menüpontot, és minden Csomagpiac szállítási módhoz egy <b>PrestaShop szállítót</b> (<span class="ui">Szállítás → Szállítók</span>). A szállítók az összes aktív zónához és vásárlói csoporthoz hozzá vannak rendelve, és Csomagpiac logót kapnak; bekapcsolni a modul beállításaiban kell őket (4. fejezet).</p>
+	<figure class="w80"><img src="img/02-carriers.png" alt=""><figcaption>2. ábra – Szállítás → Szállítók: a modul által létrehozott szállítók (Modulnév: csomagpiac)</figcaption></figure>
+
+	<h2>Első beállítás röviden</h2>
+	<ol class="steps">
+		<li>Az <span class="ui">Általános</span> fülön add meg az API tokent. Teszteléshez kapcsold be a <span class="ui">Teszt mód</span> beállítást (demó rendszer).</li>
+		<li>Mentsd el a beállításokat, majd kattints a <span class="ui">Kapcsolat ellenőrzése és fiókadatok frissítése</span> gombra. A kapcsolat dobozban megjelennek a fiókodban engedélyezett szállítók és a felvételi címek.</li>
+		<li>A <span class="ui">Csomagpontok és térkép</span> fülön indítsd el a csomagpontok letöltését (első alkalommal kézzel, később az ütemezett feladat frissíti).</li>
+		<li>A <span class="ui">Szállítási módok</span> fülön kapcsold be a kívánt módokat, és add meg a díjakat (4. fejezet).</li>
+		<li>Az <span class="ui">Árak és adók</span> részben jelöld meg az utánvétes fizetési modulokat (5. fejezet).</li>
+		<li>Állítsd be a cron feladatot (10. fejezet), és készíts egy próbarendelést.</li>
+	</ol>
+
+	<h2>Frissítés</h2>
+	<p>Új verzió telepítésekor töltsd fel az új zip csomagot ugyanígy, a <span class="ui">Modulok → Modul kezelő → Modul feltöltése</span> gombbal. A PrestaShop felismeri, hogy a modul már telepítve van, és frissíti; a beállítások, a szállítók, a csomagpontok és a küldeményadatok megmaradnak. Frissítés után érdemes a <span class="ui">Haladó beállítások → Teljesítmény</span> oldalon a <span class="ui">Gyorsítótár ürítése</span> gombot megnyomni, hogy a téma a modul új JavaScript és CSS fájljait töltse be.</p>
+	<div class="warn"><b>Figyelem:</b> frissítéshez ne használd az <span class="ui">Eltávolítás</span> műveletet. Az eltávolítás a szállítókat töröltnek jelöli; újratelepítéskor a modul új szállítókat hoz létre, amelyeknél a zónákat, a logót és a csoportokat újra be kell állítani. Részletek: 12. fejezet.</div>
+</section>
+
+<!-- 3 -->
+<section class="chapter" id="ch3">
+	<h1><span class="num">3</span>Beállítások</h1>
+	<p>A beállítások a <span class="ui">Modulok → Modul kezelő → Csomagpiac → Konfigurálás</span> oldalon vannak, hét fülre bontva. A módosításokat a lap alján lévő <span class="ui">Mentés</span> gombbal mentheted (minden fül egyszerre mentődik). Hibás értéknél a beállítások nem mentődnek: hibaüzenet jelenik meg, és a hibás mező piros keretet kap. A jobb felső <span class="ui">Küldemények</span> gomb a küldemény listára visz (9. fejezet).</p>
+
+	<h2 id="ch3-1">3.1 Általános</h2>
+	<figure><img src="img/03-settings-general.png" alt=""><figcaption>3. ábra – Általános fül: kapcsolat és szállítási alapadatok</figcaption></figure>
+	<h3>Kapcsolat</h3>
+	<table>
+		<tr><th>Beállítás</th><th>Leírás</th></tr>
+		<tr><td>Állapot</td><td class="wrap">A modul szállítási módjainak be- és kikapcsolása. Kikapcsolva a Csomagpiac szállítók inaktívvá válnak, és a pénztárban nem jelennek meg.</td></tr>
+		<tr><td>API token</td><td class="wrap">A Csomagpiac ügyfélfelületén létrehozott token. A mentett tokent a mező nem mutatja; üresen hagyva a mentett token marad.</td></tr>
+		<tr><td>Teszt mód</td><td class="wrap">Kapcsolódás a Csomagpiac demó rendszeréhez (demo.csomagpiac.hu). Éles működéshez kapcsold ki, és add meg az éles fiók tokenjét.</td></tr>
+		<tr><td>Kapcsolat ellenőrzése</td><td class="wrap">Lekéri a fiókadatokat: engedélyezett szállítók, szolgáltatások, felvételi címek. A doboz a legutóbbi frissítés idejét és az utolsó hibát is mutatja.</td></tr>
+	</table>
+	<h3>Szállítás</h3>
+	<table>
+		<tr><th>Beállítás</th><th>Leírás</th></tr>
+		<tr><td>Alapértelmezett felvételi cím</td><td class="wrap">A Csomagpiac fiókban rögzített felvételi címek közül az, ahonnan a futár elviszi a csomagokat. Rendelésenként módosítható.</td></tr>
+		<tr><td>Alapértelmezett csomagsúly</td><td class="wrap">Akkor használjuk, ha a termékeknek nincs súlya. A díjszámítás és a küldemény súlya a termékek PrestaShopban megadott súlyából számol (a bolt súlyegységét kg-ra váltva).</td></tr>
+		<tr><td>Bolt azonosító</td><td class="wrap">Tetszőleges rövid név (alapból a bolt domainje). Akkor kell, ha több webshop használja ugyanazt a Csomagpiac fiókot, így a rendelésszámaik nem keverednek.</td></tr>
+		<tr><td>Vásárlói megjegyzés</td><td class="wrap">Bekapcsolva a vásárló rendelési üzenetét nem küldjük el a futárnak.</td></tr>
+	</table>
+	<figure><img src="img/04-settings-general-2.png" alt=""><figcaption>4. ábra – Általános fül: árak és adók, címkék, biztosítás, eltávolítás</figcaption></figure>
+	<h3>Árak és adók</h3>
+	<table>
+		<tr><th>Beállítás</th><th>Leírás</th></tr>
+		<tr><td>Szállítási díj adószabálya</td><td class="wrap">A Csomagpiac szállítók adószabály-csoportja (pl. <i>HU Standard Rate (27%)</i>). A PrestaShop ezzel számolja a szállítási díj áfáját; a modul mentéskor minden Csomagpiac szállítóra beállítja.</td></tr>
+		<tr><td>Az árak bruttók</td><td class="wrap">Bekapcsolva a megadott szállítási és utánvét díjak az adót már tartalmazzák. A PrestaShop nettóban számol, ezért a modul visszaszámolja a nettót, így a vásárló pontosan a megadott összeget fizeti.</td></tr>
+		<tr><td>Utánvétes fizetési módok</td><td class="wrap">A bolt fizetési moduljai közül azok, amelyeknél a futár szedi be a végösszeget (pl. <i>Cash on delivery (COD)</i>, <code>ps_cashondelivery</code>). Ezeknél számítjuk fel az utánvét díját (5. fejezet).</td></tr>
+	</table>
+	<h3>Címkék, biztosítás, eltávolítás</h3>
+	<table>
+		<tr><th>Beállítás</th><th>Leírás</th></tr>
+		<tr><td>Címkeformátum</td><td class="wrap"><b>A6</b> címkenyomtatóhoz vagy <b>A4</b>-es oldal.</td></tr>
+		<tr><td>Tömeges nyomtatás</td><td class="wrap">Összevont nyomtatásnál 4 A6-os címke egy A4-es lapon, vagy címkénként külön oldal.</td></tr>
+		<tr><td>MPL / Pannon XP biztosítás</td><td class="wrap">Bekapcsolva a rendelés értéke biztosított értékként megy. Rendelésenként módosítható. (A Pannon XP biztosítás akkor látszik, ha a Pannon XP engedélyezve van a fiókodban.)</td></tr>
+		<tr><td>Adatok törlése</td><td class="wrap">Bekapcsolva a modul eltávolításakor a csomagpontok, a küldeményadatok, a napló, a címkék és a beállítások is törlődnek (12. fejezet).</td></tr>
+	</table>
+
+	<h2 id="ch3-2">3.2 Csomagpontok és térkép</h2>
+	<figure><img src="img/06-settings-points.png" alt=""><figcaption>5. ábra – Csomagpontok és térkép fül</figcaption></figure>
+	<p>A fiókodban engedélyezett szállítók csomagpontjait a bolt letölti és a saját adatbázisában tárolja. A pénztári térkép ebből a helyi listából dolgozik: gyors, és az API token sosem kerül a böngészőbe. A fülön szállítónként látod a pontok számát és az utolsó szinkron idejét; a <span class="ui">Csomagpontok szinkronizálása most</span> gombbal kézzel is frissítheted őket (a folyamat százalékos állapotot mutat, a teljes lista – több tízezer pont – letöltése egy-két percig tarthat). Automatikusan az ütemezett feladat frissíti őket naponta.</p>
+	<h3>Térkép</h3>
+	<p>A térkép alapértelmezésként OpenStreetMap csempéket használ. Forgalmas webshopnál válassz kereskedelmi használatot is engedő csempeszolgáltatót (pl. MapTiler, Stadia Maps), és add meg a <span class="ui">Csempe URL</span> mezőben, például <code>https://api.maptiler.com/maps/streets/{z}/{x}/{y}.png?key=KULCS</code>. A <span class="ui">Forrásmegjelölés</span> a térkép sarkában jelenik meg; HTML hivatkozás megengedett.</p>
+
+	<h2 id="ch3-3">3.3 Pannon XP és Packeta</h2>
+	<figure><img src="img/07-settings-pannonxp.png" alt=""><figcaption>6. ábra – Pannon XP fül</figcaption></figure>
+	<p>A Pannon XP legfeljebb 39 kg-os dobozokat szállít házhoz. Minden rendelés alapból egy dobozként megy (a nehezebb rendelés több dobozra bontva); a dobozok a címke elkészítése előtt a rendelés oldalán módosíthatók. Itt adod meg a tételkategóriát, az alapértelmezett doboz méretét, a minimális dobozsúlyt és az SMS értesítést.</p>
+	<figure><img src="img/08-settings-packeta.png" alt=""><figcaption>7. ábra – Packeta fül</figcaption></figure>
+	<p>A Packeta magyarországi feladással külföldre szállít, házhoz vagy átvevőpontra. Az elérhető országok és az utánvét szabályai a Csomagpiac fiókodból jönnek; a fül mutatja, mely országokba nem kérhető utánvét. Az <span class="ui">Átvevőpontos országok</span> listában szűkítheted, mely országok pontjait töltjük le. Egyes átvevőpontoknál (pl. InPost automata) kötelező a csomagméret – ezt az <span class="ui">Alapértelmezett csomagméret</span> adja, ha a rendelésnél nincs megadva. Csomagonként legfeljebb 15 kg.</p>
+	<div class="note"><b>Megjegyzés:</b> a külföldi címekhez az adott országnak aktívnak kell lennie a PrestaShopban (<span class="ui">Nemzetközi → Helyek → Országok</span>), és az országnak olyan zónába kell tartoznia, amelyhez a Packeta szállítók hozzá vannak rendelve.</div>
+
+	<h2 id="ch3-4">3.4 Követés és státuszok</h2>
+	<figure class="w70"><img src="img/09-settings-tracking.png" alt=""><figcaption>8. ábra – Követés és státuszok fül</figcaption></figure>
+	<table>
+		<tr><th>Beállítás</th><th>Leírás</th></tr>
+		<tr><td>Követés a rendelésnél</td><td class="wrap">A címke elkészültekor a csomagszám a rendelés szállítójához kerül (a vásárló a fiókjában követési hivatkozásként látja), a követési szöveg pedig a rendelés üzenetei közé.</td></tr>
+		<tr><td>Vásárló értesítése</td><td class="wrap">A vásárló e-mailben is megkapja a követési szöveget, és kimegy a PrestaShop „Csomag úton” (in_transit) e-mailje is.</td></tr>
+		<tr><td>Követési szöveg</td><td class="wrap">Szabadon szerkeszthető; a <code>{trackinglink}</code> helyére kerül a követési hivatkozás.</td></tr>
+		<tr><td>Automatikus szinkron</td><td class="wrap">Kikapcsolva, naponta egyszer, naponta kétszer vagy óránként. Az elmúlt 60 nap küldeményeit frissíti.</td></tr>
+		<tr><td>Kihagyott rendelésstátuszok</td><td class="wrap">Az ilyen állapotú rendeléseket (pl. Kiszállítva, Törölve) nem szinkronizáljuk.</td></tr>
+		<tr><td>Rendelésstátusz leképezés</td><td class="wrap">Küldeménystátuszonként (pl. Kézbesítve, Visszakézbesítve) megadhatod, milyen rendelésállapotra váltson a rendelés. A „Ne változzon” a rendelést érintetlenül hagyja.</td></tr>
+		<tr><td>Értesítés státuszváltáskor</td><td class="wrap">Bekapcsolva a PrestaShop az új rendelésállapot e-mailjét is elküldi a vásárlónak (ha az állapotnál be van kapcsolva az e-mail).</td></tr>
+	</table>
+	<p>A fül alján, az <span class="ui">Ütemezett feladatok</span> részben látod a saját boltod cron URL-jét (10. fejezet). A képen a token helyén <code>TITKOS_TOKEN</code> áll; a valódi URL-t ne tedd közzé.</p>
+
+	<h2 id="ch3-5">3.5 Napló</h2>
+	<figure><img src="img/10-settings-log.png" alt=""><figcaption>9. ábra – Napló fül</figcaption></figure>
+	<p>A napló az API-hívásokat, a küldeményműveleteket és a hibákat tartalmazza; a 30 napnál régebbi bejegyzések automatikusan törlődnek. A <span class="ui">Részletes napló</span> kapcsolóval minden API kérés és válasz bekerül – hibakereséshez kapcsold be, utána ki. A sorok alatti <span class="ui">context</span> lenyitásával a kérés részletei is látszanak. A naplót letöltheted és törölheted. Hibabejelentéskor küldd el a letöltött naplót az ügyfélszolgálatnak; az API token sosem kerül a naplóba.</p>
+</section>
+
+<!-- 4 -->
+<section class="chapter" id="ch4">
+	<h1><span class="num">4</span>Szállítási módok és árazás</h1>
+	<p>Minden Csomagpiac szállítási mód egy-egy PrestaShop szállító. A módokat a beállítások <span class="ui">Szállítási módok</span> fülén kapcsolod be és árazod; a modul mentéskor frissíti a szállítók állapotát, nevét, követési URL-jét és adószabályát. A lista típusonként csoportosít (házhoz szállítás, átvételi pont, nagycsomag); a fiókodban nem engedélyezett szállítóknál figyelmeztetés látható.</p>
+	<figure class="w80"><img src="img/05-settings-methods.png" alt=""><figcaption>10. ábra – Szállítási módok fül</figcaption></figure>
+
+	<table>
+		<tr><th>Szállítási mód</th><th>Típus</th><th>Megjegyzés</th></tr>
+		<tr><td>DPD házhoz szállítás</td><td>Házhoz</td><td class="wrap">Belföld</td></tr>
+		<tr><td>DPD csomagpont</td><td>Átvételi pont</td><td class="wrap">DPD Pickup pontok és automaták</td></tr>
+		<tr><td>Foxpost csomagautomata / csomagpont</td><td>Átvételi pont</td><td class="wrap">Foxpost automaták és partner pontok, Packeta Z-BOX és Z-Pont</td></tr>
+		<tr><td>MPL házhoz szállítás</td><td>Házhoz</td><td class="wrap">Csomagonként 40 kg, több csomag is lehet</td></tr>
+		<tr><td>MPL PostaPont, csomagautomata, átvétel postán</td><td>Átvételi pont</td><td class="wrap">Automata: egy csomag, 20 kg, 50 × 31 × 35 cm</td></tr>
+		<tr><td>Pannon XP házhoz szállítás</td><td>Nagycsomag</td><td class="wrap">Dobozonként legfeljebb 39 kg (8. fejezet)</td></tr>
+		<tr><td>Packeta házhoz / átvevőpont</td><td>Házhoz / pont</td><td class="wrap">Csak külföldi címre, csomagonként 15 kg</td></tr>
+	</table>
+
+	<h2 id="ch4-1">4.1 Egy mód beállításai</h2>
+	<p>A mód nevére kattintva nyílnak meg a beállításai. A fejlécben a zöld <i>Igen</i> címke jelzi, hogy a mód be van kapcsolva.</p>
+	<figure class="w70"><img src="img/05b-settings-method-detail.png" alt=""><figcaption>11. ábra – Egy szállítási mód részletei súlysávokkal</figcaption></figure>
+	<table>
+		<tr><th>Beállítás</th><th>Leírás</th></tr>
+		<tr><td>Bekapcsolva</td><td class="wrap">Megjelenjen-e a mód a pénztárban (a PrestaShop szállító aktív állapota).</td></tr>
+		<tr><td>Név a pénztárban</td><td class="wrap">A vásárlónak megjelenő név; ez lesz a PrestaShop szállító neve is. A csomagpontos módoknál a kiválasztott pont a rendelés e-mailjeiben és a rendelés részleteinél is megjelenik.</td></tr>
+		<tr><td>Árazás</td><td class="wrap">Fix díj, kosársúly szerint, kosárérték szerint, vagy súly és érték szerint – az olcsóbb / a drágább.</td></tr>
+		<tr><td>Díj</td><td class="wrap">Alapdíj. Fix díjnál ez a szállítási díj; sávos árazásnál ez az alapérték, ha egyik sáv sem érvényes.</td></tr>
+		<tr><td>Súlysávok, kosárérték-sávok</td><td class="wrap">„Ettől → Díj” sorok. A sáv a megadott érték <b>fölött</b> érvényes; pontosan a határon az alacsonyabb sáv marad (pl. 5 kg-os határnál az 5,0 kg még az előző sáv).</td></tr>
+		<tr><td>Ingyenes szállítás ettől</td><td class="wrap">Ekkora kosárértéktől (termékek bruttó értéke, szállítás nélkül) a szállítás ingyenes. Üresen nincs ingyenes szállítás.</td></tr>
+		<tr><td>Legnagyobb kosársúly</td><td class="wrap">E fölött a mód nem jelenik meg. Üresen nincs korlát.</td></tr>
+		<tr><td>Utánvét díja</td><td class="wrap">Utánvétes fizetésnél felszámított díj (5. fejezet). Üresen nincs díj.</td></tr>
+		<tr><td>Feladás csomagautomatában</td><td class="wrap">MPL módoknál: a csomagot automatában adod fel, nem a futár viszi el. Rendelésenként módosítható.</td></tr>
+	</table>
+	<div class="tip"><b>Példa:</b> súly szerinti árazás „0 → 1490”, „5 → 1990”, „20 → 2990” sávokkal: 1,5 kg = 1490 Ft, 5,0 kg = 1490 Ft, 6 kg = 1990 Ft, 24 kg = 2990 Ft. Ha az ingyenes határ 30 000 Ft, a 30 000 Ft-os kosár szállítása ingyenes.</div>
+	<p>A mód csak akkor jelenik meg a pénztárban, ha be van kapcsolva, a szállító engedélyezve van a fiókodban, a kosár súlya belefér a korlátba, a szállítási cím zónája a PrestaShop szállítóhoz van rendelve, és a cím országa megfelel a módnak (a Packeta módjai csak külföldi címre, a belföldi módok csak magyarországi címre jelennek meg).</p>
+	<div class="note"><b>PrestaShop ingyenes szállítás:</b> a <span class="ui">Szállítás → Beállítások</span> oldalon megadott általános ingyenes szállítási határok (ár vagy súly szerint) a Csomagpiac szállítókra is érvényesek, és a kosárszabályok „ingyenes szállítás” kedvezménye is működik.</div>
+
+	<h2 id="ch4-2">4.2 A PrestaShop szállítók</h2>
+	<p>A díjat a modul számolja ki, a szállítók PrestaShop beállításai közül a következőket viszont a <span class="ui">Szállítás → Szállítók</span> oldalon, a szállító szerkesztőjében módosíthatod (a mód részleteinél lévő hivatkozás közvetlenül oda visz):</p>
+	<ul>
+		<li><b>Zónák:</b> mely zónákba szállít a mód (alapból minden aktív zóna). Belföldi módoknál elég a magyarországi zóna.</li>
+		<li><b>Logó és szállítási idő</b> („Késedelem”): a pénztárban a név mellett jelenik meg.</li>
+		<li><b>Vásárlói csoportok</b> és <b>csomagméret-korlátok</b> (legnagyobb méret és súly).</li>
+		<li><b>Pozíció:</b> a szállítók sorrendje a pénztárban.</li>
+	</ul>
+	<p>A szállító nevét, állapotát (aktív), adószabályát és követési URL-jét a modul kezeli: ezeket a modul beállításaiban módosítsd, mert mentéskor felülíródnak. A szállítás díjazását (<span class="ui">Szállítási díjak</span> lépés) ne módosítsd: a modul „külső díjszámítású” szállítókat használ egyetlen 0–100 000 kg-os súlysávval.</p>
+	<div class="note"><b>Megjegyzés:</b> a PrestaShop a szállító szerkesztésekor új szállítóazonosítót hoz létre (a régi rendelések a régihez tartoznak). A modul a szállító „referenciáját” követi, így ez nem okoz gondot – a régi és az új rendelések is Csomagpiac rendelésként jelennek meg.</div>
+</section>
+
+<!-- 5 -->
+<section class="chapter" id="ch5">
+	<h1><span class="num">5</span>Utánvét díja és fizetési módok</h1>
+	<p>A PrestaShopban a rendelésnek nincs külön díjsora, ezért utánvétes fizetésnél a modul az utánvét díját a <b>szállítási díjhoz adja</b>. A díj akkor kerül a rendelésre, ha:</p>
+	<ul>
+		<li>a vásárló Csomagpiac szállítási módot választott,</li>
+		<li>a fizetési modul szerepel az <span class="ui">Utánvétes fizetési módok</span> listában (3.1),</li>
+		<li>és a szállítási módnál meg van adva az <span class="ui">Utánvét díja</span>.</li>
+	</ul>
+	<p>A fizetési lépésben az utánvétes fizetési mód neve mellett látszik a felár (pl. „Fizetés utánvéttel (+390,00 Ft)”), kiválasztva pedig a pontos összeg. A rendelés leadásakor a szállítási díj már az utánvét díjával együtt szerepel, a futár pedig a rendelés végösszegét szedi be.</p>
+	<figure class="w60"><img src="img/15b-checkout-payment.png" alt=""><figcaption>12. ábra – Fizetési lépés: utánvét díja a fizetési módnál</figcaption></figure>
+	<p>A díjra ugyanaz az adószabály és bruttó/nettó szabály vonatkozik, mint a szállítási díjra. Ha a vásárló a fizetési lépésben másik fizetési módot választ, a díj nem kerül a rendelésre.</p>
+	<div class="note"><b>Packeta:</b> egyes országokba vagy kézbesítési módokkal a Packeta nem vállal utánvétet. Ilyenkor a pénztár nem kínálja fel az utánvétes fizetési módokat, és ha a vásárló mégis utánvétet választana, a rendelés nem adható le – a vásárló üzenetet kap, hogy válasszon előre fizetett módot vagy másik szállítást.</div>
+</section>
+
+<!-- 6 -->
+<section class="chapter" id="ch6">
+	<h1><span class="num">6</span>A vásárló szemszögéből</h1>
+	<p>A pénztár <span class="ui">Szállítási mód</span> lépésében a Csomagpiac szállítók a logóval, a szállítási idővel és a díjjal együtt jelennek meg.</p>
+	<figure class="w50"><img src="img/12-checkout-methods.png" alt=""><figcaption>13. ábra – Szállítási módok a pénztárban (Hummingbird téma)</figcaption></figure>
+	<p>Csomagpontos mód választásakor a szállítási mód alatt megjelenik az átvételi pont doboz. Amíg nincs kiválasztott pont, a <span class="ui">Tovább</span> gomb nem enged a fizetési lépésre: a doboz figyelmeztet, hogy válasszon átvételi pontot.</p>
+	<figure class="w70"><img src="img/13-checkout-pointbox.png" alt=""><figcaption>14. ábra – Átvételi pont doboz pont kiválasztása előtt</figcaption></figure>
+	<p>A gomb megnyitja a csomagpontválasztót. A vásárló kereshet irányítószámra, településre vagy címre, használhatja a saját helyzetét, a listában és a térképen is választhat, és látja a pontok nyitvatartását. A térkép a szállítási cím irányítószámához közeli pontokkal nyílik; a pontot a <span class="ui">Kiválasztom</span> gombbal választja ki.</p>
+	<figure><img src="img/14-checkout-picker.png" alt=""><figcaption>15. ábra – Térképes csomagpontválasztó</figcaption></figure>
+	<p>A kiválasztott pont neve és címe megjelenik a dobozban, és a <span class="ui">Módosítás</span> gombbal bármikor cserélhető. A választás azonnal mentődik a kosárhoz, így oldalfrissítés után is megmarad.</p>
+	<figure class="w70"><img src="img/15-checkout-selected.png" alt=""><figcaption>16. ábra – Kiválasztott átvételi pont</figcaption></figure>
+	<p>A rendelés leadása után a kiválasztott pont megjelenik a rendelés visszaigazoló e-mailjében (a szállító neve mellett), a vásárlói fiókban és a vendég rendeléskövetésnél a rendelés részletei között, valamint az admin rendelés oldalán.</p>
+	<figure class="w80"><img src="img/20-order-detail.png" alt=""><figcaption>17. ábra – Az átvételi pont a vásárló rendelés részleteinél</figcaption></figure>
+	<div class="note"><b>Ellenőrzés:</b> a pont kiválasztását a szerver is ellenőrzi a rendelés leadásakor: a pontnak léteznie kell, és a választott szállítási módhoz kell tartoznia. Ha a vásárló közben másik szállítási módra vált, a korábban választott pontot újra ki kell választania. Ha egy egyedi téma vagy egylépéses pénztár modul kikerülné a pénztári ellenőrzést, a rendelés leadása akkor is megáll, és a vásárló visszakerül a pénztárba a hibaüzenettel.</div>
+</section>
+
+<!-- 7 -->
+<section class="chapter" id="ch7">
+	<h1><span class="num">7</span>Rendelések kezelése</h1>
+	<p>Csomagpiac szállítású rendelésnél az admin rendelés oldalán (<span class="ui">Rendelések → Rendelések</span>, majd a rendelés megnyitása) megjelenik a <b>Csomagpiac küldemény</b> panel. Innen adod fel a küldeményt, és itt követed a sorsát. A panel jobb felső sarkában a küldemény állapota látható.</p>
+
+	<h2 id="ch7-1">7.1 Feladás előtt</h2>
+	<figure class="w70"><img src="img/17-order-panel-before.png" alt=""><figcaption>18. ábra – Csomagpiac küldemény panel feladás előtt</figcaption></figure>
+	<p>Feladás előtt a következő adatokat ellenőrizheted és módosíthatod (a <span class="ui">Mentés</span> gomb csak eltárolja őket, nem ad fel):</p>
+	<table>
+		<tr><th>Mező</th><th>Leírás</th></tr>
+		<tr><td>Átvételi pont</td><td class="wrap">Csomagpontos módnál a vásárló által választott pont, térképen módosítható (7.2).</td></tr>
+		<tr><td>Felvételi cím</td><td class="wrap">Alapból a beállításokban megadott cím.</td></tr>
+		<tr><td>Utánvét (Ft)</td><td class="wrap">Üresen hagyva utánvétes fizetésnél a rendelés végösszege, egyébként nincs utánvét. Kézzel felülírható – például részben előre fizetett rendelésnél.</td></tr>
+		<tr><td>Biztosított érték (Ft)</td><td class="wrap">MPL és Pannon XP küldeményeknél, a szállító felső határáig.</td></tr>
+		<tr><td>Csomagok (kg)</td><td class="wrap">Több csomagos küldeménynél csomagonként a súly. Üresen a rendelés súlya egy csomagban.</td></tr>
+		<tr><td>Feladás csomagautomatában</td><td class="wrap">MPL módoknál.</td></tr>
+		<tr><td>Csomagméret (cm)</td><td class="wrap">Packeta átvevőpontoknál, ahol a pont megköveteli.</td></tr>
+	</table>
+	<p>A <span class="ui">Csomagkorlátok</span> doboz a választott szállító súly-, méret- és értékhatárait mutatja.</p>
+	<h3>Feladás</h3>
+	<ul>
+		<li><b>Címke készítése</b> – létrehozza a küldeményt a Csomagpiacban, és letölti a címkét. A csomagszám a rendelés szállítójához, a követési szöveg a rendelés üzenetei közé kerül (ha be van kapcsolva).</li>
+		<li><b>Csak adatküldés</b> – a küldeményadatokat elküldi a szállítónak címke nélkül (ha a címkét máshol nyomtatod). A címke később is elkészíthető a <span class="ui">Címke készítése</span> gombbal.</li>
+	</ul>
+
+	<h2 id="ch7-2">7.2 Átvételi pont módosítása</h2>
+	<p>Ha a vásárló kéri, a feladás előtt a pont melletti <span class="ui">Módosítás</span> hivatkozással ugyanazon a térképes választón másik pontot választhatsz. A módosítás a panel <span class="ui">Csomagpiac események</span> listájába is bekerül („Csomagpiac: az átvételi pont módosítva: …”). Feladás után a pont már nem módosítható – ilyenkor töröld a küldeményt, módosítsd a pontot, és add fel újra.</p>
+
+	<h2 id="ch7-3">7.3 Feladás után</h2>
+	<figure class="w70"><img src="img/18-order-panel-after.png" alt=""><figcaption>19. ábra – A panel feladás után: csomagszám, követés, címke</figcaption></figure>
+	<ul>
+		<li><b>Csomagszám és követés</b> – a szállító csomagszáma és a nyilvános követési link, a becsült díj és az utánvét összege.</li>
+		<li><b>Címke letöltése</b> – a címke PDF újra letölthető (a bolt tárolja).</li>
+		<li><b>Státusz frissítése</b> – a küldemény aktuális állapota a Csomagpiacból.</li>
+		<li><b>Követési események</b> – a szállító eseménylistája (felvéve, úton, kézbesítve…).</li>
+		<li><b>Küldemény törlése</b> – a küldeményt törli a Csomagpiacból, a címke érvénytelenné válik. Utána a rendelés újra feladható, akár módosított adatokkal.</li>
+		<li><b>Csomagpiac események</b> – a modul műveletei ennél a rendelésnél (feladás, hibák, pontmódosítás, státuszváltás).</li>
+	</ul>
+	<p>Sikertelen feladásnál a panel megmutatja a szállító hibaüzenetét (például érvénytelen telefonszám, túl nagy utánvét), és az adatok javítása után a feladás újrapróbálható.</p>
+</section>
+
+<!-- 8 -->
+<section class="chapter" id="ch8">
+	<h1><span class="num">8</span>Pannon XP nagycsomag küldemények</h1>
+	<p>A Pannon XP nagyméretű, nehéz csomagokat (bútor, háztartási gép stb.) szállít házhoz. A rendelés paneljén a csomagok helyett <b>dobozok</b> szerepelnek, mérettel és súllyal.</p>
+	<figure class="w70"><img src="img/21-pxp-panel.png" alt=""><figcaption>20. ábra – Pannon XP rendelés panel dobozokkal</figcaption></figure>
+	<ul>
+		<li>A rendelés alapból egy dobozként megy a beállításokban megadott alapmérettel; a 39 kg-nál nehezebb rendelést a modul több dobozra bontja.</li>
+		<li>A dobozok méretét és súlyát feladás előtt módosíthatod, a <span class="ui">Doboz hozzáadása</span> gombbal újat vehetsz fel. A doboz súlya nem lehet kisebb a beállított minimális dobozsúlynál.</li>
+		<li>A Pannon XP-hez felvételi cím kell: a rendelésnél választott, a beállításokban megadott alapértelmezett, vagy – ha a fiókban csak egy van – az az egy. Ha egyik sincs, a feladás hibaüzenettel áll meg.</li>
+	</ul>
+	<h3>Feladás két lépésben</h3>
+	<ol class="steps">
+		<li><b>Csak adatküldés</b> – a küldemény rögzül a Csomagpiacban („Rögzítve a Csomagpiacban – a címkéhez add át a Pannon XP-nek”).</li>
+		<li><b>Átadás a szállítónak és címke készítése</b> – a küldeményt átadjuk a Pannon XP-nek, és elkészül a címke. Ha a Pannon XP még nem fogadja be (pl. hiányos ügyfélszerződés), a küldemény rögzítve marad, és a gombbal később újrapróbálható.</li>
+	</ol>
+	<p>A <span class="ui">Címke készítése</span> gomb a két lépést egyszerre végzi el.</p>
+</section>
+
+<!-- 9 -->
+<section class="chapter" id="ch9">
+	<h1><span class="num">9</span>Küldemény lista és tömeges műveletek</h1>
+	<p>A <span class="ui">Rendelések → Csomagpiac küldemények</span> menüpont az összes Csomagpiac szállítású rendelést listázza a küldemény állapotával.</p>
+	<figure class="w20"><img src="img/16-admin-menu.png" alt=""><figcaption>21. ábra – A Csomagpiac küldemények menüpont</figcaption></figure>
+	<figure><img src="img/19-shipments-list.png" alt=""><figcaption>22. ábra – Csomagpiac küldemények lista</figcaption></figure>
+	<h3>Szűrés</h3>
+	<p>Szűrhetsz rendelés azonosítóra, vásárlóra, szállítási módra és küldeményállapotra (még nincs feladva, feladva, adat elküldve címke nélkül, sikertelen). A rendelés azonosítójára kattintva a rendelés oldala nyílik meg.</p>
+	<h3>Tömeges műveletek</h3>
+	<p>Jelöld ki a rendeléseket, majd válassz műveletet. A feldolgozás rendelésenként történik, folyamatjelzővel („Feldolgozás… 3 / 10”); a végén összesítést kapsz a sikeres és sikertelen rendelésekről, a hibák a sorokban látszanak.</p>
+	<table>
+		<tr><th>Művelet</th><th>Leírás</th></tr>
+		<tr><td>Címkék készítése</td><td class="wrap">A még fel nem adott rendelések feladása címkével.</td></tr>
+		<tr><td>Csak adatküldés</td><td class="wrap">Feladás címke nélkül.</td></tr>
+		<tr><td>Címkék nyomtatása</td><td class="wrap">A kijelölt rendelések címkéit egyetlen PDF-be fűzi: 4 címke egy A4-es lapon, vagy címkénként külön oldal (3.1, Tömeges nyomtatás).</td></tr>
+		<tr><td>Státuszok frissítése</td><td class="wrap">A kijelölt küldemények státuszának lekérése.</td></tr>
+	</table>
+	<p>Teszt módban a lista tetején figyelmeztetés jelzi, hogy a küldemények a demó rendszerben jönnek létre.</p>
+</section>
+
+<!-- 10 -->
+<section class="chapter" id="ch10">
+	<h1><span class="num">10</span>Küldeménystátuszok és ütemezett feladatok</h1>
+	<p>A modul ütemezett feladata:</p>
+	<ul>
+		<li>naponta frissíti a csomagpontokat,</li>
+		<li>a beállított gyakorisággal (óránként, naponta kétszer vagy naponta) frissíti az elmúlt 60 nap küldeményeinek státuszát,</li>
+		<li>a státuszleképezés szerint módosítja a rendelések állapotát, és ha be van kapcsolva, e-mailt küld a vásárlónak.</li>
+	</ul>
+	<p>A feladatot egy titkos tokennel védett <b>cron URL</b> indítja. A pontos URL a beállítások <span class="ui">Követés és státuszok</span> fülén, az <span class="ui">Ütemezett feladatok</span> részben látható, például:</p>
+	<pre>https://webshop.hu/module/csomagpiac/cron?token=TITKOS_TOKEN</pre>
+	<p>Hibás vagy hiányzó tokennél az URL <code>403</code> hibát ad. A feladat egy futásban csak azt végzi el, aminek az ideje eljött, így óránként – vagy akár gyakrabban – nyugodtan hívható.</p>
+
+	<h2>1. lehetőség: cron a tárhelyen</h2>
+	<p>Állíts be <b>óránként</b> futó cron feladatot a tárhelyed vezérlőpultjában (cPanel, Plesk, DirectAdmin: „Cron jobs”); <code>curl</code> helyett <code>wget -q -O /dev/null</code> is megfelel:</p>
+	<pre>0 * * * * curl -s "https://webshop.hu/module/csomagpiac/cron?token=TITKOS_TOKEN" &gt; /dev/null</pre>
+
+	<h2>2. lehetőség: PrestaShop „Cron feladatok” modul</h2>
+	<p>Ha a boltban telepítve van a PrestaShop <b>Cron feladatok</b> (<code>cronjobs</code>) modulja, a Csomagpiac modul magától óránkénti feladatként jelentkezik be nála – külön beállítás nem kell. Mivel a cronjobs modul alapból a bolt látogatottságára épül, megbízhatóbb, ha a saját URL-jét óránkénti szerver cronnal hívod.</p>
+
+	<div class="tip"><b>Tipp:</b> a beállítások <span class="ui">Követés és státuszok</span> fülén a <span class="ui">Küldeménystátuszok szinkronizálása most</span> gombbal kézzel is futtathatod a szinkront, alatta pedig az utolsó szinkron ideje látható. A naplóban minden ütemezett futás nyomot hagy („Scheduled status sync: …”).</div>
+	<h2>Státuszleképezés példa</h2>
+	<table>
+		<tr><th>Küldemény státusza</th><th>Rendelés állapota</th></tr>
+		<tr><td>Szállítás alatt</td><td class="wrap">Szállítás alatt</td></tr>
+		<tr><td>Kézbesítve</td><td class="wrap">Kiszállítva</td></tr>
+		<tr><td>Visszakézbesítve</td><td class="wrap">Törölve (vagy egy saját „Visszaküldve” állapot)</td></tr>
+	</table>
+	<p>A Kiszállítva, Törölve, Visszatérítve és hasonló lezárt állapotokat érdemes a <span class="ui">Kihagyott rendelésstátuszok</span> közé felvenni, így ezeknél a rendeléseknél a szinkron nem kérdez le feleslegesen. Saját rendelésállapotot a <span class="ui">Rendelések → Állapotok</span> oldalon hozhatsz létre.</p>
+</section>
+
+<!-- 11 -->
+<section class="chapter" id="ch11">
+	<h1><span class="num">11</span>Címkék, jogosultságok és adatvédelem</h1>
+	<h2>Címkék tárolása</h2>
+	<p>Az elkészült címkéket a bolt a PrestaShop nem nyilvános <code>download/csomagpiac/labels</code> mappájában tárolja, véletlenszerű fájlnévvel. A <code>download</code> mappa közvetlenül nem érhető el a webről; a címkék csak bejelentkezett, jogosult adminisztrátor számára tölthetők le az adminból.</p>
+	<h2>Jogosultságok</h2>
+	<p>A PrestaShop jogosultságai a <span class="ui">Haladó beállítások → Alkalmazottak → Jogosultságok</span> oldalon állíthatók profilonként:</p>
+	<ul>
+		<li>A <b>Csomagpiac küldemények</b> menüpont (Rendelések alatt) jogosultsága a küldemény listához, a rendelés panel műveleteihez és a címkék letöltéséhez kell. Olvasási joggal a lista és a panel látható, a feladáshoz és törléshez szerkesztési jog kell.</li>
+		<li>A beállítások oldalhoz a profilnak a <span class="ui">Modulok</span> részben a Csomagpiac modul <b>konfigurálási</b> joga kell.</li>
+	</ul>
+	<h2>API token</h2>
+	<ul>
+		<li>A token csak a szerveren tárolódik, a böngészőbe sosem kerül: a pénztári térkép a bolt saját végpontjáról tölti a pontokat.</li>
+		<li>A beállítások oldala a mentett tokent nem jeleníti meg, és a naplóba sem kerül.</li>
+		<li>Ha a token kiszivárgott, a Csomagpiac ügyfélfelületén vond vissza, és adj meg újat.</li>
+		<li>A cron URL tokenje külön, véletlenszerű érték; ne tedd közzé.</li>
+	</ul>
+	<h2>Személyes adatok</h2>
+	<p>A Csomagpiacnak a küldeményhez szükséges adatokat küldjük: címzett neve, szállítási címe, e-mail címe, telefonszáma, a rendelés azonosítója, az utánvét és a biztosított érték, valamint – ha nincs kikapcsolva – a vásárló rendelési üzenete. A Csomagpiacot és a szállítókat érdemes adatfeldolgozóként feltüntetni a webshop adatkezelési tájékoztatójában. A telefonszám a legtöbb szállítónál kötelező: a PrestaShop <span class="ui">Nemzetközi → Helyek → Országok</span> oldalán érdemes a Magyarország címformátumában a telefonszámot kötelezővé tenni.</p>
+	<p>A csomagpontválasztó térképe a vásárló böngészőjéből tölti le a térképcsempéket a beállított csempeszolgáltatótól (alapból OpenStreetMap). A „Saját helyzetem” funkció a böngésző helymeghatározását csak a vásárló engedélyével használja, és a helyzetet nem küldi a szerverre.</p>
+</section>
+
+<!-- 12 -->
+<section class="chapter" id="ch12">
+	<h1><span class="num">12</span>Kikapcsolás és eltávolítás</h1>
+	<h2>Kikapcsolás</h2>
+	<p>A <span class="ui">Modulok → Modul kezelő</span> oldalon a modul kikapcsolásakor a Csomagpiac szállítók is inaktívvá válnak, így a pénztárban nem jelennek meg; bekapcsoláskor a beállítások szerint újra aktívak lesznek. A beállítások és az adatok megmaradnak.</p>
+	<h2>Eltávolítás</h2>
+	<p>A modult a <span class="ui">Modulok → Modul kezelő</span> oldalon, a Csomagpiac sorának legördülő menüjében az <span class="ui">Eltávolítás</span> művelettel távolíthatod el. Ekkor:</p>
+	<ul>
+		<li>a Csomagpiac szállítók <b>töröltként</b> jelölődnek – a PrestaShop a régi rendelések miatt nem törli őket véglegesen, de a pénztárban és a szállítók listájában már nem jelennek meg;</li>
+		<li>a modul eltávolítja a <span class="ui">Csomagpiac küldemények</span> menüpontot és a hookokat;</li>
+		<li>a csomagpontok, a küldeményadatok, a napló, a címkék és a beállítások csak akkor törlődnek, ha az <span class="ui">Adatok törlése</span> beállítás be volt kapcsolva. Egyébként megmaradnak, és újratelepítéskor újra elérhetők.</li>
+	</ul>
+	<p>Újratelepítéskor a modul új szállítókat hoz létre; ezeknél a zónákat, a logót és a vásárlói csoportokat (4.2) újra ellenőrizni kell. A modul fájljait a Modul kezelő <span class="ui">Törlés</span> műveletével távolíthatod el.</p>
+	<div class="warn"><b>Figyelem:</b> ha az <span class="ui">Adatok törlése</span> be van kapcsolva, az eltávolítás után a régi rendelések Csomagpiac adatai (csomagszám, címke, átvételi pont) a modulban már nem érhetők el. A csomagszám a rendelés szállítójánál ilyenkor is megmarad.</div>
+</section>
+
+<!-- 13 -->
+<section class="chapter" id="ch13">
+	<h1><span class="num">13</span>Hibaelhárítás és gyakori kérdések</h1>
+
+	<h3>A pénztárban nem jelenik meg a Csomagpiac szállítási mód.</h3>
+	<ul>
+		<li>Ellenőrizd, hogy a modul <span class="ui">Állapot</span> beállítása és a szállítási mód is be van-e kapcsolva, és a <span class="ui">Szállítás → Szállítók</span> listában a szállító aktív-e.</li>
+		<li>A szállító engedélyezve van-e a Csomagpiac fiókodban (<span class="ui">Kapcsolat ellenőrzése</span>)?</li>
+		<li>A szállítási cím zónája hozzá van-e rendelve a szállítóhoz, és a vásárló csoportja engedélyezett-e? A kosár súlya nem haladja-e meg a legnagyobb kosársúlyt vagy a szállító csomagkorlátait?</li>
+		<li>Virtuális termékeknél a PrestaShop nem kér szállítási módot.</li>
+		<li>Külföldi címnél csak a Packeta módjai, magyar címnél csak a belföldi módok jelennek meg.</li>
+	</ul>
+
+	<h3>A csomagpontválasztó üres, vagy „Ehhez a szállítási módhoz még nincs elérhető átvételi pont”.</h3>
+	<p>A csomagpontok még nincsenek letöltve. Indítsd el a szinkront a <span class="ui">Csomagpontok és térkép</span> fülön, és ellenőrizd, hogy a cron fut-e.</p>
+
+	<h3>Nem jelenik meg az átvételi pont doboz, vagy a gomb nem csinál semmit.</h3>
+	<p>A modul JavaScript és CSS fájljait a téma tölti be. Ha a <span class="ui">Haladó beállítások → Teljesítmény</span> oldalon be van kapcsolva a CCC (összevonás, gyorsítótár), frissítés után nyomd meg a <span class="ui">Gyorsítótár ürítése</span> gombot. Egyedi témánál ellenőrizd, hogy a téma megjeleníti-e a <code>displayCarrierExtraContent</code> hook tartalmát a szállítási módok alatt, és nézd meg a böngésző konzolját.</p>
+
+	<h3>A térkép nem jelenik meg vagy szürke.</h3>
+	<p>A csempeszolgáltató nem érhető el, vagy a megadott csempe URL / kulcs hibás. Ürítsd ki a <span class="ui">Csempe URL</span> mezőt (alapértelmezett OpenStreetMap), és ellenőrizd a böngésző konzolját. Ellenőrizd azt is, hogy a bolt Content-Security-Policy beállítása nem tiltja-e a külső képeket.</p>
+
+	<h3>„Kapcsolódási hiba” vagy „Unauthorized” a kapcsolat ellenőrzésekor.</h3>
+	<p>Ellenőrizd a tokent és a <span class="ui">Teszt mód</span> beállítást: a demó rendszer tokenje csak teszt módban, az éles token csak teszt mód nélkül működik. A szervernek el kell érnie a Csomagpiac API-t HTTPS-en (kimenő tűzfal, <code>curl</code> kiterjesztés).</p>
+
+	<h3>A feladás hibát ad (pl. telefonszám, irányítószám, utánvét).</h3>
+	<p>A panel a szállító hibaüzenetét mutatja. Javítsd a rendelés címét (a rendelés oldalán a szállítási cím szerkesztésével) vagy a panel mezőit, és add fel újra. Az utánvét és a biztosított érték felső határait a <span class="ui">Csomagkorlátok</span> mutatja. A részletekhez nézd meg a naplót.</p>
+
+	<h3>A rendelés állapota nem követi a küldeményt.</h3>
+	<p>Ellenőrizd, hogy a cron fut-e (a naplóban óránként „Scheduled status sync” bejegyzésnek kell lennie), hogy az <span class="ui">Automatikus szinkron</span> be van-e kapcsolva, és hogy a rendelés állapota nincs-e a kihagyottak között. A szinkron csak az elmúlt 60 nap küldeményeit frissíti.</p>
+
+	<h3>Az admin oldal hibát ad a telepítés vagy a beállítás mentése után.</h3>
+	<p>Ürítsd a gyorsítótárat (<span class="ui">Haladó beállítások → Teljesítmény → Gyorsítótár ürítése</span>), és ellenőrizd, hogy a <code>var/cache</code> és a <code>download</code> mappa írható-e a webszerver számára. A PrestaShop saját naplója a <span class="ui">Haladó beállítások → Naplók</span> oldalon látható.</p>
+
+	<h3>Lehet a modult tesztelni éles fiók nélkül?</h3>
+	<p>Igen: kapcsold be a <span class="ui">Teszt mód</span> beállítást, és használd a Csomagpiac demó rendszerének tokenjét. A küldemények ekkor a demó rendszerben jönnek létre, a címkék nem érvényesek. A demó rendszerben egyes szállítói szolgáltatások (pl. Pannon XP átadás, Packeta feladás) a demó fiók beállításaitól függően korlátozottan működnek.</p>
+
+	<h3>Hova forduljak hiba esetén?</h3>
+	<p>A Csomagpiac ügyfélszolgálatához. Kapcsold be a <span class="ui">Részletes napló</span> beállítást, ismételd meg a hibás műveletet, majd töltsd le a naplót a <span class="ui">Napló</span> fülön, és csatold a bejelentéshez a PrestaShop és a modul verziójával együtt.</p>
+</section>
+
+</body>
+</html>
