@@ -47,6 +47,8 @@ class SettingsPage {
 			$csp->schema()->install();
 		}
 
+		$csp->updates()->maybeCheck();
+
 		$settings = $csp->settings();
 		$s = $settings->all();
 		$s['token'] = '';
@@ -93,7 +95,11 @@ class SettingsPage {
 			'log'              => $this->logRows(),
 			'log_count'        => $csp->logger()->count(),
 			'cron_url'         => $this->module->cronUrl(),
+			'update_banner'    => \Csomagpiac\PrestaShop\UpdateChecker::bannerHtml($csp->updates()->banner()),
+			'update_status'    => $this->updateView(),
+			'releases_url'     => \Csomagpiac\PrestaShop\UpdateChecker::RELEASES_URL,
 			'urls'             => [
+				'updateCheck' => $this->module->adminLink(['ajax' => 1, 'action' => 'updateCheck']),
 				'save'        => $this->module->adminLink(['ajax' => 1, 'action' => 'saveSettings']),
 				'account'     => $this->module->adminLink(['ajax' => 1, 'action' => 'account']),
 				'pointsStart' => $this->module->adminLink(['ajax' => 1, 'action' => 'pointsStart']),
@@ -205,6 +211,34 @@ class SettingsPage {
 	}
 
 	/**
+	 * A Frissítések rész állapotsora: telepített verzió és a legutóbbi ellenőrzés eredménye.
+	 *
+	 * @return array{text: string, tone: string}
+	 */
+	public function updateView(): array {
+		$updates = $this->csp->updates();
+		$info = $updates->info();
+		$available = $updates->available();
+		$version = $this->module->version;
+
+		if (!$info) {
+			return ['text' => sprintf($this->t['text_update_never'], $version), 'tone' => 'info'];
+		}
+
+		$checked = sprintf($this->t['text_update_checked'], $this->date((int)$info['checked_at']));
+
+		if (empty($info['ok'])) {
+			return ['text' => sprintf($this->t['text_update_failed'], $version, (string)$info['error']) . ' ' . $checked, 'tone' => 'warning'];
+		}
+
+		if ($available) {
+			return ['text' => sprintf($this->t['text_update_available'], $available['version'], $version) . ' ' . $checked, 'tone' => 'info'];
+		}
+
+		return ['text' => sprintf($this->t['text_update_current'], $version) . ' ' . $checked, 'tone' => 'success'];
+	}
+
+	/**
 	 * @return array<int, array<string, string>>
 	 */
 	public function logRows(int $limit = 100): array {
@@ -233,7 +267,7 @@ class SettingsPage {
 		$values = [];
 		$errors = [];
 
-		$bools = ['status', 'dev_mode', 'cost_with_tax', 'disable_observation', 'tracking_history', 'tracking_notify', 'status_mapping_notify', 'pxp_sms_notification', 'pxp_insurance', 'mpl_insurance', 'debug_log', 'delete_data'];
+		$bools = ['status', 'dev_mode', 'cost_with_tax', 'disable_observation', 'tracking_history', 'tracking_notify', 'status_mapping_notify', 'pxp_sms_notification', 'pxp_insurance', 'mpl_insurance', 'debug_log', 'delete_data', 'update_check'];
 
 		foreach ($bools as $key) {
 			$values[$key] = !empty($post[$key]) ? 1 : 0;
@@ -470,6 +504,18 @@ class SettingsPage {
 	}
 
 	/**
+	 * „Ellenőrzés most”: a legutóbbi kiadás lekérése a GitHubról.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public function updateCheck(): array {
+		$info = $this->csp->updates()->check();
+		$view = $this->updateView();
+
+		return !empty($info['ok']) ? ['success' => $view['text']] : ['error' => $view['text']];
+	}
+
+	/**
 	 * @return array<string, mixed>
 	 */
 	public function log(): array {
@@ -501,6 +547,7 @@ class SettingsPage {
 			'Pickup points'      => $csp->points()->counts(),
 			'Status sync'        => $settings->string('status_sync'),
 			'Debug log'          => $settings->bool('debug_log') ? 'on' : 'off',
+			'Update check'       => $settings->bool('update_check') ? $this->updateView()['text'] : 'off',
 		]);
 	}
 

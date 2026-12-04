@@ -1,5 +1,9 @@
 # Változások
 
+## 1.1.0 – 2026-12-04
+
+- Frissítésjelzés: a modul 12 óránként megnézi a GitHubon (zsvdev/csomagpiac-prestashop) a legutóbbi kiadást. Ha újabb verzió van, a Vezérlőpult, a beállítások és a „Csomagpiac küldemények” oldal tetején sáv jelenik meg letöltési linkkel. Kikapcsolható: Általános fül → Frissítések keresése; ugyanitt az „Ellenőrzés most” gomb.
+
 ## 1.0.1 – 2026-12-04
 
 - A csomagok saját PrestaShop forrással (sourceId 10) mennek a Csomagpiacba, így a portálon „PrestaShop · <bolt>” jelenik meg „WooCommerce · <bolt>” helyett. Ha a Csomagpiac rendszer még nem ismeri ezt a forrást, a modul automatikusan a korábbi közös webshop forrással küldi a csomagot.

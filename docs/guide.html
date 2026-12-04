@@ -2,7 +2,7 @@
 <html lang="hu">
 <head>
 <meta charset="utf-8">
-<title>Csomagpiac for PrestaShop 1.0 – Telepítési és felhasználói útmutató</title>
+<title>Csomagpiac for PrestaShop 1.1 – Telepítési és felhasználói útmutató</title>
 <style>
 	@page { size: A4; margin: 18mm 17mm 20mm 17mm; }
 	:root { --brand: #e8590c; --ink: #1f2933; --muted: #5f6b7a; --line: #d9dee5; --soft: #f5f7fa; }
@@ -75,12 +75,12 @@
 <section class="cover">
 	<div class="band">
 		<div class="kicker">Csomagpiac szállítási integráció</div>
-		<p class="title">Csomagpiac for PrestaShop 1.0</p>
+		<p class="title">Csomagpiac for PrestaShop 1.1</p>
 		<p class="subtitle">Telepítési és felhasználói útmutató</p>
 	</div>
 	<div class="meta">
 		<table>
-			<tr><td>Modul verzió</td><td>1.0.1</td></tr>
+			<tr><td>Modul verzió</td><td>1.1.0</td></tr>
 			<tr><td>Támogatott PrestaShop</td><td>8.0 vagy újabb (tesztelve: 9.2.1, Hummingbird és Classic téma)</td></tr>
 			<tr><td>PHP</td><td>8.0 vagy újabb (tesztelve: 8.3)</td></tr>
 			<tr><td>Kiadás dátuma</td><td>2026. december 4.</td></tr>
@@ -139,6 +139,7 @@
 		<li><b>Csomagpiac küldemény panel</b> az admin rendelés oldalán: címke vagy csak adatküldés, felvételi cím, utánvét, biztosítás, több csomag, automatából feladás, csomagméret, Pannon XP dobozok, átvételi pont módosítása, követési események, törlés.</li>
 		<li><b>Csomagpiac küldemények lista</b> a Rendelések menüben: szűrés, tömeges címkekészítés és adatküldés, összevont címkenyomtatás (A6 vagy 4 címke egy A4-es lapon), státuszfrissítés.</li>
 		<li><b>Automatikus szinkron</b> cron URL-lel vagy a PrestaShop „Cron feladatok” moduljával: csomagpontok naponta, küldeménystátuszok óránként vagy naponta, rendelésállapot-leképezés, csomagszám a rendelés szállítójánál, követési üzenet a vásárlónak.</li>
+		<li><b>Frissítésjelzés:</b> a modul 12 óránként megnézi, van-e új kiadás; ha igen, a Vezérlőpulton, a beállításoknál és a küldeménylistán sáv jelzi letöltési linkkel.</li>
 		<li><b>Napló</b> az adminban (letölthető), <b>teszt mód</b> a Csomagpiac demó rendszeréhez, magyar és angol felület.</li>
 	</ul>
 
@@ -157,12 +158,12 @@
 <!-- 2 -->
 <section class="chapter" id="ch2">
 	<h1><span class="num">2</span>Telepítés és frissítés</h1>
-	<p>A modul egy szabványos PrestaShop modulcsomag: <code>csomagpiac-1.0.1.zip</code> (benne a <code>csomagpiac</code> mappával). FTP-re vagy fájlok másolására nincs szükség.</p>
+	<p>A modul egy szabványos PrestaShop modulcsomag: <code>csomagpiac-1.1.0.zip</code> (benne a <code>csomagpiac</code> mappával). FTP-re vagy fájlok másolására nincs szükség.</p>
 
 	<h2>Telepítés</h2>
 	<ol class="steps">
 		<li>Jelentkezz be a PrestaShop admin felületére, és nyisd meg a <span class="ui">Modulok → Modul kezelő</span> oldalt.</li>
-		<li>Kattints a jobb felső <span class="ui">Modul feltöltése</span> gombra, és húzd be (vagy válaszd ki) a <code>csomagpiac-1.0.1.zip</code> fájlt. A PrestaShop feltölti és telepíti a modult.</li>
+		<li>Kattints a jobb felső <span class="ui">Modul feltöltése</span> gombra, és húzd be (vagy válaszd ki) a <code>csomagpiac-1.1.0.zip</code> fájlt. A PrestaShop feltölti és telepíti a modult.</li>
 		<li>A sikeres telepítés után kattints a <span class="ui">Konfigurálás</span> gombra. A modul a Modul kezelőben a <span class="ui">Szállítás és logisztika</span> kategóriában is megtalálható.</li>
 	</ol>
 	<figure class="w100"><img src="img/01-module-manager.png" alt=""><figcaption>1. ábra – Modulok → Modul kezelő: a telepített Csomagpiac modul</figcaption></figure>
@@ -180,6 +181,7 @@
 	</ol>
 
 	<h2>Frissítés</h2>
+	<p>Az 1.1-es verziótól a modul maga jelzi, ha új kiadás jelent meg: a <span class="ui">Vezérlőpult</span> tetején, a Csomagpiac beállításoknál és a küldeménylistán sáv jelenik meg a <span class="ui">Letöltés</span> és a <span class="ui">Mi változott?</span> gombbal. A jelzés az <span class="ui">Általános</span> fül <span class="ui">Frissítések</span> részében kapcsolható ki (3. fejezet).</p>
 	<p>Új verzió telepítésekor töltsd fel az új zip csomagot ugyanígy, a <span class="ui">Modulok → Modul kezelő → Modul feltöltése</span> gombbal. A PrestaShop felismeri, hogy a modul már telepítve van, és frissíti; a beállítások, a szállítók, a csomagpontok és a küldeményadatok megmaradnak. Frissítés után érdemes a <span class="ui">Haladó beállítások → Teljesítmény</span> oldalon a <span class="ui">Gyorsítótár ürítése</span> gombot megnyomni, hogy a téma a modul új JavaScript és CSS fájljait töltse be.</p>
 	<div class="warn"><b>Figyelem:</b> frissítéshez ne használd az <span class="ui">Eltávolítás</span> műveletet. Az eltávolítás a szállítókat töröltnek jelöli; újratelepítéskor a modul új szállítókat hoz létre, amelyeknél a zónákat, a logót és a csoportokat újra be kell állítani. Részletek: 12. fejezet.</div>
 </section>
@@ -207,7 +209,7 @@
 		<tr><td>Bolt azonosító</td><td class="wrap">Tetszőleges rövid név (alapból a bolt domainje). Akkor kell, ha több webshop használja ugyanazt a Csomagpiac fiókot, így a rendelésszámaik nem keverednek.</td></tr>
 		<tr><td>Vásárlói megjegyzés</td><td class="wrap">Bekapcsolva a vásárló rendelési üzenetét nem küldjük el a futárnak.</td></tr>
 	</table>
-	<figure><img src="img/04-settings-general-2.png" alt=""><figcaption>4. ábra – Általános fül: árak és adók, címkék, biztosítás, eltávolítás</figcaption></figure>
+	<figure><img src="img/04-settings-general-2.png" alt=""><figcaption>4. ábra – Általános fül: árak és adók, címkék, biztosítás, frissítések, eltávolítás</figcaption></figure>
 	<h3>Árak és adók</h3>
 	<table>
 		<tr><th>Beállítás</th><th>Leírás</th></tr>
@@ -215,12 +217,13 @@
 		<tr><td>Az árak bruttók</td><td class="wrap">Bekapcsolva a megadott szállítási és utánvét díjak az adót már tartalmazzák. A PrestaShop nettóban számol, ezért a modul visszaszámolja a nettót, így a vásárló pontosan a megadott összeget fizeti.</td></tr>
 		<tr><td>Utánvétes fizetési módok</td><td class="wrap">A bolt fizetési moduljai közül azok, amelyeknél a futár szedi be a végösszeget (pl. <i>Cash on delivery (COD)</i>, <code>ps_cashondelivery</code>). Ezeknél számítjuk fel az utánvét díját (5. fejezet).</td></tr>
 	</table>
-	<h3>Címkék, biztosítás, eltávolítás</h3>
+	<h3>Címkék, biztosítás, frissítések, eltávolítás</h3>
 	<table>
 		<tr><th>Beállítás</th><th>Leírás</th></tr>
 		<tr><td>Címkeformátum</td><td class="wrap"><b>A6</b> címkenyomtatóhoz vagy <b>A4</b>-es oldal.</td></tr>
 		<tr><td>Tömeges nyomtatás</td><td class="wrap">Összevont nyomtatásnál 4 A6-os címke egy A4-es lapon, vagy címkénként külön oldal.</td></tr>
 		<tr><td>MPL / Pannon XP biztosítás</td><td class="wrap">Bekapcsolva a rendelés értéke biztosított értékként megy. Rendelésenként módosítható. (A Pannon XP biztosítás akkor látszik, ha a Pannon XP engedélyezve van a fiókodban.)</td></tr>
+		<tr><td>Frissítések keresése</td><td class="wrap">Bekapcsolva a modul 12 óránként megnézi a GitHubon (zsvdev/csomagpiac-prestashop), van-e új kiadás, és ha igen, a Vezérlőpulton, a beállításoknál és a küldeménylistán jelzi. Alatta a telepített verzió és a legutóbbi ellenőrzés eredménye látszik; az <span class="ui">Ellenőrzés most</span> gomb azonnal rákérdez, az <span class="ui">Összes kiadás</span> link a kiadások oldalát nyitja meg. Az ellenőrzés csak a kiadás adatait kéri le, a boltról semmit nem küld.</td></tr>
 		<tr><td>Adatok törlése</td><td class="wrap">Bekapcsolva a modul eltávolításakor a csomagpontok, a küldeményadatok, a napló, a címkék és a beállítások is törlődnek (12. fejezet).</td></tr>
 	</table>
 

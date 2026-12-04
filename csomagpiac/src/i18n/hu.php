@@ -95,4 +95,8 @@ return [
 	'Unexpected response from Csomagpiac.' => 'Váratlan válasz érkezett a Csomagpiactól.',
 	'Unknown (%d)' => 'Ismeretlen (%d)',
 	'Choose the pickup address for this shipment (Pannon XP needs it), or set a default pickup address in the settings.' => 'Válaszd ki a küldemény felvételi címét (a Pannon XP-hez kötelező), vagy állíts be alapértelmezett felvételi címet a beállításokban.',
+	'Csomagpiac for PrestaShop %1$s is available (installed: %2$s).' => 'Elérhető a Csomagpiac for PrestaShop %1$s (telepítve: %2$s).',
+	'To update, upload the downloaded zip in Modules > Module Manager > Upload a module, then clear the cache in Advanced Parameters > Performance. Do not uninstall the module first.' => 'Frissítéshez a letöltött zipet töltsd fel a Modulok → Modul kezelő → Modul feltöltése gombbal, majd a Haladó beállítások → Teljesítmény oldalon ürítsd a gyorsítótárat. Előtte ne távolítsd el a modult.',
+	'Download' => 'Letöltés',
+	'What\'s new?' => 'Mi változott?',
 ];

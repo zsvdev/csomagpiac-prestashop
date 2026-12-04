@@ -32,6 +32,7 @@ use Csomagpiac\PrestaShop\Checkout\CheckoutState;
 use Csomagpiac\PrestaShop\Checkout\Picker;
 use Csomagpiac\PrestaShop\I18n;
 use Csomagpiac\PrestaShop\Shipping\CostCalculator as Calc;
+use Csomagpiac\PrestaShop\UpdateChecker;
 
 $failed = 0;
 $count = 0;
@@ -114,6 +115,38 @@ check('rejected source (large shipment field)', true, Client::isRejectedSource(n
 check('legacy source is not retried again', false, Client::isRejectedSource($unknown, ['sourceId' => 3]));
 check('other field errors are not retried', false, Client::isRejectedSource(new ApiException('x', 422, ['recipientZip' => ['x']]), ['sourceId' => 10]));
 check('server errors are not retried', false, Client::isRejectedSource(new ApiException('x', 500, ['sourceId' => ['x']]), ['sourceId' => 10]));
+
+// Frissítésjelzés: GitHub kiadás feldolgozása, verzió-összehasonlítás, ellenőrzési időköz, sáv
+$release = [
+	'tag_name'     => 'v1.2.0',
+	'html_url'     => 'https://github.com/zsvdev/csomagpiac-prestashop/releases/tag/v1.2.0',
+	'published_at' => '2026-12-10T10:00:00Z',
+	'assets'       => [
+		['name' => 'Csomagpiac-for-PrestaShop-1.2-telepitesi-utmutato.pdf', 'browser_download_url' => 'https://github.com/zsvdev/csomagpiac-prestashop/releases/download/v1.2.0/guide.pdf'],
+		['name' => 'csomagpiac-1.2.0.zip', 'browser_download_url' => 'https://github.com/zsvdev/csomagpiac-prestashop/releases/download/v1.2.0/csomagpiac-1.2.0.zip'],
+	],
+];
+$parsed = UpdateChecker::parseRelease($release);
+check('release version', '1.2.0', $parsed['version'] ?? null);
+check('release zip asset', 'https://github.com/zsvdev/csomagpiac-prestashop/releases/download/v1.2.0/csomagpiac-1.2.0.zip', $parsed['download_url'] ?? null);
+check('release without zip falls back to page', $release['html_url'], UpdateChecker::parseRelease(['assets' => []] + $release)['download_url'] ?? null);
+check('release with foreign urls', UpdateChecker::RELEASES_URL . '/tag/v1.2.0', UpdateChecker::parseRelease(['html_url' => 'https://evil.example/x', 'assets' => [['name' => 'csomagpiac.zip', 'browser_download_url' => 'https://evil.example/c.zip']]] + $release)['download_url'] ?? null);
+check('draft release ignored', null, UpdateChecker::parseRelease(['draft' => true] + $release));
+check('prerelease ignored', null, UpdateChecker::parseRelease(['prerelease' => true] + $release));
+check('non-semver tag ignored', null, UpdateChecker::parseRelease(['tag_name' => 'v1.2.0-beta'] + $release));
+check('newer patch', true, UpdateChecker::isNewer('1.1.1', '1.1.0'));
+check('newer minor beats higher patch', true, UpdateChecker::isNewer('1.10.0', '1.9.9'));
+check('same version is not newer', false, UpdateChecker::isNewer('1.1.0', '1.1.0'));
+check('older version is not newer', false, UpdateChecker::isNewer('1.0.1', '1.1.0'));
+check('empty version is not newer', false, UpdateChecker::isNewer('', '1.1.0'));
+check('first check is due', true, UpdateChecker::due(null, 1000000));
+check('successful check waits 12 h', false, UpdateChecker::due(['checked_at' => 1000000, 'ok' => true], 1000000 + 43199));
+check('successful check due after 12 h', true, UpdateChecker::due(['checked_at' => 1000000, 'ok' => true], 1000000 + 43200));
+check('failed check retried after 3 h', true, UpdateChecker::due(['checked_at' => 1000000, 'ok' => false], 1000000 + 10800));
+check('no banner without update', '', UpdateChecker::bannerHtml(null));
+$banner = UpdateChecker::bannerHtml(['title' => 'A <b>', 'how' => 'x & y', 'download_url' => 'https://github.com/a?b=1&c="2"', 'download' => 'Letöltés', 'url' => 'https://github.com/r', 'changes' => 'Mi változott?']);
+check('banner escapes text', true, str_contains($banner, 'A &lt;b&gt;') && str_contains($banner, 'x &amp; y'));
+check('banner escapes urls', true, str_contains($banner, 'href="https://github.com/a?b=1&amp;c=&quot;2&quot;"'));
 
 echo $failed ? "\n$failed of $count checks failed\n" : "$count checks passed\n";
 exit($failed ? 1 : 0);

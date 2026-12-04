@@ -298,6 +298,10 @@ class AdminCsomagpiacController extends ModuleAdminController {
 		$this->json($this->settingsGuard()->statusSync());
 	}
 
+	public function ajaxProcessUpdateCheck(): void {
+		$this->json($this->settingsGuard()->updateCheck());
+	}
+
 	public function ajaxProcessLog(): void {
 		$this->json((new SettingsPage($this->module))->log());
 	}

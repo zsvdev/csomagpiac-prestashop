@@ -175,6 +175,22 @@
 		});
 	});
 
+	// Frissítések: ellenőrzés most
+	$('#csp-button-update-check').on('click', function () {
+		var button = this;
+		busy(button, true);
+		post(urls.updateCheck).always(function () { busy(button, false); }).done(function (json) {
+			if (json.error) {
+				$('#csp-update-status').attr('class', 'alert alert-warning').text(json.error);
+				return;
+			}
+			// Az oldal újratöltése, hogy a frissítési sáv is megjelenjen vagy eltűnjön.
+			location.reload();
+		}).fail(function (xhr) {
+			alertBox('danger', xhr.statusText || 'Error');
+		});
+	});
+
 	// Napló
 	function renderLog(json) {
 		var rows = json.rows || [];

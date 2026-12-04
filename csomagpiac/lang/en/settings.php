@@ -209,3 +209,15 @@ $_['text_home']                = 'Home';
 $_['datetime_format']          = 'Y-m-d H:i';
 $_['text_module_description']  = 'Csomagpiac shipping methods (home delivery, pickup points, lockers, Packeta, Pannon XP), labels, tracking and status sync.';
 $_['text_confirm_uninstall']   = 'Are you sure you want to uninstall the Csomagpiac module? The carriers will be disabled.';
+
+// Updates
+$_['legend_updates']           = 'Updates';
+$_['entry_update_check']       = 'Check for updates';
+$_['help_update_check']        = 'Check GitHub every 12 hours for a new module version and show a notice in the admin';
+$_['button_update_check']      = 'Check now';
+$_['text_all_releases']        = 'All releases';
+$_['text_update_never']        = 'Installed version: %s. No check yet.';
+$_['text_update_failed']       = 'Installed version: %s. The last check failed: %s.';
+$_['text_update_available']    = 'A new version is available: %s (installed: %s).';
+$_['text_update_current']      = 'Installed version: %s – this is the latest.';
+$_['text_update_checked']      = 'Last check: %s.';

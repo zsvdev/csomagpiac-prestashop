@@ -10,7 +10,7 @@
 namespace Csomagpiac\PrestaShop;
 
 class Csomagpiac {
-	public const VERSION = '1.0.1';
+	public const VERSION = '1.1.0';
 
 	public const CODE = 'csomagpiac';
 
@@ -149,6 +149,10 @@ class Csomagpiac {
 
 	public function checkout(): Checkout\CheckoutState {
 		return $this->services['checkout'] ??= new Checkout\CheckoutState($this);
+	}
+
+	public function updates(): UpdateChecker {
+		return $this->services['updates'] ??= new UpdateChecker($this);
 	}
 
 	/**

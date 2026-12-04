@@ -4,7 +4,7 @@ A Csomagpiac szállítási integráció PrestaShop 8 és 9 webáruházakhoz. A W
 PrestaShopba: szállítási módok és árazás, térképes csomagpontválasztó a pénztárban, egy kattintásos címke,
 tömeges műveletek, küldeménykövetés és státusz szinkron.
 
-**Felhasználói útmutató:** [docs/Csomagpiac-for-PrestaShop-1.0-telepitesi-utmutato.pdf](docs/Csomagpiac-for-PrestaShop-1.0-telepitesi-utmutato.pdf)
+**Felhasználói útmutató:** [docs/Csomagpiac-for-PrestaShop-1.1-telepitesi-utmutato.pdf](docs/Csomagpiac-for-PrestaShop-1.1-telepitesi-utmutato.pdf)
 
 ## Funkciók
 
@@ -30,6 +30,8 @@ tömeges műveletek, küldeménykövetés és státusz szinkron.
 - Automatikus státusz szinkron cron URL-lel (vagy a cronjobs modullal), rendelésstátusz-leképezés, követési link
   üzenetként a vásárlónak.
 - Napló az adminban (letölthető), teszt mód a Csomagpiac demó rendszeréhez, magyar és angol felület.
+- Frissítésjelzés: 12 óránként megnézi a GitHub legutóbbi kiadását; új verziónál sáv a Vezérlőpulton, a
+  beállításoknál és a küldeménylistán.
 
 ## Követelmények
 
@@ -40,13 +42,19 @@ tömeges műveletek, küldeménykövetés és státusz szinkron.
 
 ## Telepítés röviden
 
-1. `php tools/build.php` → `dist/csomagpiac-1.0.0.zip` (vagy töltsd le a kiadásból).
+1. `php tools/build.php` → `dist/csomagpiac-1.1.0.zip` (vagy töltsd le a kiadásból).
 2. Admin: **Modulok → Modulkezelő → Modul feltöltése** → a zip kiválasztása.
 3. A modul **Konfigurálás** oldalán: API token, teszt mód, **Kapcsolat ellenőrzése**, csomagpontok letöltése,
    szállítási módok árazása.
 4. A cron URL beállítása a tárhelyen (a Beállítások → Követés és státuszok fülön látható).
 
 A részletes leírás a PDF útmutatóban van.
+
+## Kiadás
+
+`php tools/build.php`, majd `gh release create vX.Y.Z dist/csomagpiac-X.Y.Z.zip docs/…pdf`. A boltok a `tag_name`
+(`vX.Y.Z`) és a `csomagpiac-X.Y.Z.zip` csatolmány alapján jelzik az új verziót, ezért ezek formája nem változhat.
+A frissítésjelzéshez a repónak publikusnak kell lennie (a GitHub API hitelesítés nélkül kérdezi le).
 
 ## Fejlesztés
 

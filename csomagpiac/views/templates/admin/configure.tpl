@@ -3,6 +3,7 @@
  *}
 <div class="csp-admin" id="csp-settings">
   <div id="csp-alert"></div>
+  {$update_banner nofilter}
 
   <div class="panel">
     <div class="panel-heading">
@@ -167,6 +168,23 @@
               <label class="control-label col-lg-3">{$t.entry_mpl_insurance|escape:'html':'UTF-8'}</label>
               <div class="col-lg-9">
                 <label class="csp-switch"><input type="checkbox" name="csomagpiac[mpl_insurance]" value="1"{if $s.mpl_insurance} checked{/if}> <span>{$t.help_mpl_insurance|escape:'html':'UTF-8'}</span></label>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>{$t.legend_updates|escape:'html':'UTF-8'}</legend>
+            <div class="form-group">
+              <label class="control-label col-lg-3">{$t.entry_update_check|escape:'html':'UTF-8'}</label>
+              <div class="col-lg-9">
+                <label class="csp-switch"><input type="checkbox" name="csomagpiac[update_check]" value="1"{if $s.update_check} checked{/if}> <span>{$t.help_update_check|escape:'html':'UTF-8'}</span></label>
+              </div>
+            </div>
+            <div class="form-group">
+              <div class="col-lg-9 col-lg-offset-3">
+                <div id="csp-update-status" class="alert alert-{$update_status.tone|escape:'html':'UTF-8'}">{$update_status.text|escape:'html':'UTF-8'}</div>
+                <button type="button" id="csp-button-update-check" class="btn btn-default"><i class="icon-refresh"></i> {$t.button_update_check|escape:'html':'UTF-8'}</button>
+                <a href="{$releases_url|escape:'html':'UTF-8'}" class="btn btn-link" target="_blank" rel="noopener">{$t.text_all_releases|escape:'html':'UTF-8'}</a>
               </div>
             </div>
           </fieldset>

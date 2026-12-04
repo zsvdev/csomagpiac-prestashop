@@ -65,6 +65,7 @@ class Settings {
 			'packeta_point_countries' => [],
 			'debug_log'             => 0,
 			'delete_data'           => 0,
+			'update_check'          => 1,
 			'cron_token'            => '',
 		];
 	}

@@ -6,6 +6,7 @@
   <div id="csp-alert"></div>
   {if !$csp.has_token}<div class="alert alert-warning">{$csp.no_token_html nofilter}</div>{/if}
   {if $csp.dev_mode}<div class="alert alert-info">{$t.text_demo|escape:'html':'UTF-8'}</div>{/if}
+  {$csp.update_banner nofilter}
 
   <div class="panel">
     <div class="panel-heading"><i class="icon-filter"></i> {$t.text_filter|escape:'html':'UTF-8'}</div>

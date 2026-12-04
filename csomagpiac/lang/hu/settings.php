@@ -209,3 +209,15 @@ $_['text_home']                = 'Kezdőlap';
 $_['datetime_format']          = 'Y.m.d. H:i';
 $_['text_module_description']  = 'Csomagpiac szállítási módok (házhoz, csomagpont, automata, Packeta, Pannon XP), címkék, követés és státusz szinkron.';
 $_['text_confirm_uninstall']   = 'Biztosan eltávolítod a Csomagpiac modult? A szállítók kikapcsolódnak.';
+
+// Frissítések
+$_['legend_updates']           = 'Frissítések';
+$_['entry_update_check']       = 'Frissítések keresése';
+$_['help_update_check']        = '12 óránként megnézi a GitHubon, van-e új modulverzió, és ha igen, jelzi az adminban';
+$_['button_update_check']      = 'Ellenőrzés most';
+$_['text_all_releases']        = 'Összes kiadás';
+$_['text_update_never']        = 'Telepített verzió: %s. Még nem volt ellenőrzés.';
+$_['text_update_failed']       = 'Telepített verzió: %s. A legutóbbi ellenőrzés nem sikerült: %s.';
+$_['text_update_available']    = 'Új verzió érhető el: %s (telepítve: %s).';
+$_['text_update_current']      = 'Telepített verzió: %s – ez a legfrissebb.';
+$_['text_update_checked']      = 'Utolsó ellenőrzés: %s.';

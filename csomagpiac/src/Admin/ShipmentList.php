@@ -29,6 +29,8 @@ class ShipmentList {
 			$csp->schema()->install();
 		}
 
+		$csp->updates()->maybeCheck();
+
 		$filter = [
 			'status'   => (string)\Tools::getValue('filter_status', ''),
 			'method'   => (string)\Tools::getValue('filter_method', ''),
@@ -72,6 +74,7 @@ class ShipmentList {
 			'results'      => sprintf($t['text_pagination'], $first, $last, $total, $pages),
 			'has_token'    => $csp->settings()->hasToken(),
 			'dev_mode'     => $csp->settings()->isDevMode(),
+			'update_banner' => \Csomagpiac\PrestaShop\UpdateChecker::bannerHtml($csp->updates()->banner()),
 			'no_token_html' => sprintf($t['text_no_token'], htmlspecialchars($settings_url, ENT_QUOTES, 'UTF-8')),
 			'settings_url' => $settings_url,
 			'action'       => $this->module->adminLink(),

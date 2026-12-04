@@ -49,6 +49,7 @@ class Csomagpiac extends CarrierModule {
 		'displayOrderDetail',
 		'actionCarrierUpdate',
 		'actionCronJob',
+		'displayDashboardTop',
 	];
 
 	/**
@@ -61,7 +62,7 @@ class Csomagpiac extends CarrierModule {
 	public function __construct() {
 		$this->name = 'csomagpiac';
 		$this->tab = 'shipping_logistics';
-		$this->version = '1.0.1';
+		$this->version = '1.1.0';
 		$this->author = 'Csomagpiac';
 		$this->need_instance = 0;
 		$this->bootstrap = true;
@@ -499,6 +500,20 @@ class Csomagpiac extends CarrierModule {
 		if ($name === self::ADMIN_CONTROLLER || ($name === 'AdminModules' && Tools::getValue('configure') === $this->name)) {
 			$controller->addCSS($this->_path . 'views/css/admin.css?v=' . $this->version);
 		}
+
+		// Új verzió keresése (legfeljebb 12 óránként; bármelyik admin oldal elindíthatja).
+		$this->csp()->updates()->maybeCheck();
+	}
+
+	/**
+	 * Vezérlőpult: sáv, ha a GitHubon újabb modulverzió érhető el.
+	 */
+	public function hookDisplayDashboardTop(): string {
+		try {
+			return \Csomagpiac\PrestaShop\UpdateChecker::bannerHtml($this->csp()->updates()->banner());
+		} catch (\Throwable $e) {
+			return '';
+		}
 	}
 
 	/**
@@ -540,13 +555,16 @@ class Csomagpiac extends CarrierModule {
 	}
 
 	/**
-	 * Ütemezett feladatok: státusz szinkron (a beállított időközzel) és napi csomagpont-frissítés.
+	 * Ütemezett feladatok: státusz szinkron (a beállított időközzel), napi csomagpont-frissítés és
+	 * új modulverzió keresése (12 óránként).
 	 *
 	 * @return array<string, string>
 	 */
 	public function runCron(): array {
 		$csp = $this->csp();
 		$result = [];
+
+		$csp->updates()->maybeCheck();
 
 		if (!$csp->settings()->isEnabled() || !$csp->settings()->hasToken() || !$csp->schema()->isInstalled()) {
 			return ['status' => 'disabled'];
